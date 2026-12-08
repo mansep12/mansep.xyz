@@ -332,7 +332,9 @@ describe("handleCvRequest: success", () => {
     ]);
     const nodus = success.resume.projects.find((project) => project.name === "Nodus");
     expect(nodus?.highlights[0]?.text).toBe(
-      resumes.en.projects[0]?.highlights.find((h) => h.id === "nodus.settlement.01")?.text,
+      resumes.en.projects
+        .find((project) => project.name === "Nodus")
+        ?.highlights.find((h) => h.id === "nodus.settlement.01")?.text,
     );
     expect(JSON.stringify(success.resume)).not.toContain("Trail of Bits");
     expect(JSON.stringify(success.resume)).not.toContain("unicorn");
@@ -423,7 +425,9 @@ describe("tailorResume", () => {
       "dimacofi.kiosk.01",
     ]);
     expect(resume.projects.map((project) => project.name)).toEqual(["Pulso Urbano", "Nodus"]);
-    expect(resume.projects[0]?.url).toBe(resumes.es.projects[2]?.url);
+    expect(resume.projects[0]?.url).toBe(
+      resumes.es.projects.find((project) => project.name === "Pulso Urbano")?.url,
+    );
     // Empty summary from the model: the verified profile summary stays.
     expect(resume.basics.summary).toBe(resumes.es.basics.summary);
     expect(resume.volunteer).toEqual([]);

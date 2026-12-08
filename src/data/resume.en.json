@@ -194,6 +194,25 @@
   ],
   "projects": [
     {
+      "name": "Relevo",
+      "description": "AI agent scheduler on Pi Durable: urgent work gets through without scaling up the machine, while background agents yield their slot at a safe point and resume where they left off. Built at Hack Infra Futuro 2026; finalist in Track 05 (Infrastructure and Dev Tools).",
+      "url": "https://www.npmjs.com/package/relevo-ai",
+      "startDate": "2026-12",
+      "endDate": "2026-12",
+      "roles": ["Development, in a team of 4"],
+      "keywords": ["TypeScript", "Node.js", "SQLite", "MCP"],
+      "highlights": [
+        {
+          "id": "relevo.hackathon.01",
+          "text": "At Hack Infra Futuro 2026, in 24 hours and in a team of 4, we built Relevo, an AI agent scheduler that serves urgent work without scaling up the machine or killing background agents, which yield their slot at a safe point and resume where they left off. We were finalists in Track 05 (Infrastructure and Dev Tools): top 3 in the track and one of the 15 teams that pitched on the main stage."
+        },
+        {
+          "id": "relevo.scheduler.01",
+          "text": "In Relevo, implemented the live-editable scheduling policy, slot limits driven by CPU and memory targets, run control (cancel, reprioritize, drain) and connections to model providers and MCP tools. In a simulation with 8 slots, p95 wait for urgent tasks dropped from 178 s to 6 s with no loss in completed background work."
+        }
+      ]
+    },
+    {
       "name": "Nodus",
       "description": "Multilateral debt netting for SMEs on Stellar: it finds cycles of debt and settles them atomically, moving only the net balance.",
       "url": "https://github.com/mansep12/nodus",

@@ -194,6 +194,25 @@
   ],
   "projects": [
     {
+      "name": "Relevo",
+      "description": "Scheduler de agentes de IA sobre Pi Durable: lo urgente pasa sin agrandar la máquina y los agentes de fondo ceden su cupo en un punto seguro y retoman donde iban. Hecho en Hack Infra Futuro 2026; finalista del Track 05 (Infraestructura y Dev Tools).",
+      "url": "https://www.npmjs.com/package/relevo-ai",
+      "startDate": "2026-12",
+      "endDate": "2026-12",
+      "roles": ["Desarrollo, en un equipo de 4"],
+      "keywords": ["TypeScript", "Node.js", "SQLite", "MCP"],
+      "highlights": [
+        {
+          "id": "relevo.hackathon.01",
+          "text": "En Hack Infra Futuro 2026, en 24 horas y en un equipo de 4, construimos Relevo, un scheduler de agentes de IA que atiende lo urgente sin agrandar la máquina ni matar a los agentes de fondo, que ceden su cupo en un punto seguro y retoman donde iban. Quedamos finalistas del Track 05 (Infraestructura y Dev Tools): entre los 3 mejores del track y uno de los 15 equipos que presentaron en el escenario."
+        },
+        {
+          "id": "relevo.scheduler.01",
+          "text": "En Relevo implementé la política de scheduling editable en vivo, el ajuste de cupos según objetivos de CPU y memoria, el control de ejecuciones (cancelar, priorizar, drenar) y la conexión a proveedores de modelos y a herramientas MCP. En simulación con 8 cupos, la espera p95 de las tareas urgentes bajó de 178 s a 6 s sin reducir el trabajo de fondo completado."
+        }
+      ]
+    },
+    {
       "name": "Nodus",
       "description": "Compensación multilateral de deudas entre pymes sobre Stellar: detecta círculos de deuda y los liquida de forma atómica moviendo solo el saldo neto.",
       "url": "https://github.com/mansep12/nodus",
