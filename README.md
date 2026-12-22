@@ -131,8 +131,8 @@ serves it for any unknown path (`not_found_handling: "404-page"`).
 
 - **Projects**: `src/content/projects/<lang>/<slug>.md`. The slug is the file
   name and is shared by both locales. The schema
-  (`src/lib/content/schemas.ts`) requires a repo or demo link, a role and a
-  one-line outcome, so an unverifiable project fails the build.
+  (`src/lib/content/schemas.ts`) requires a role, a one-line outcome and a repo or
+  demo link, or a `privateNote` that says why there is none.
 - **Research**: `src/content/research/<lang>/<slug>.md` (thesis, capsule or
   course). Bodies use `###` headings: each entry title is an `h2` on the page.
 - **Pages**: `src/content/pages/<lang>/<slug>.md` for long prose (about,
@@ -155,9 +155,12 @@ Single-line frontmatter fields reject en and em dashes.
 - Colors are semantic tokens in `src/styles/tokens.css`, resolved per color
   scheme with `light-dark()`. The toggle cycles system, light and dark; a
   short inline script applies the stored choice before first paint.
-- IBM Plex Sans and Mono are self-hosted through the Astro Fonts API
-  (Fontsource provider, latin and latin-ext only). The files are downloaded at
+- STIX Two Text (text) and Departure Mono (labels and data) are self-hosted
+  through the Astro Fonts API (Fontsource provider, latin subsets only). The files are downloaded at
   build time, so builds need network access.
+- Figures live in `src/components/figures`: `iso.ts` has the isometric
+  geometry, `Plate.astro` the frame, and `figureFor(slug)` picks the one for a
+  project on the home page and on its own page.
 - The footer shows the commit the site was built from:
   `WORKERS_CI_COMMIT_SHA` on Workers Builds, else `git rev-parse HEAD`, else
   `dev` (`src/lib/build-info.ts`).
@@ -177,7 +180,7 @@ Single-line frontmatter fields reject en and em dashes.
   `src/pages/robots.txt.ts`. Cloudflare may prepend its managed rules to it.
 - **Open Graph images**: `src/integrations/og-images.ts` renders a
   1200x630 PNG per page and locale after the build, in Node (Satori and
-  resvg, Plex `.woff` files from Fontsource, light palette read from
+  resvg, `.woff` files from Fontsource, light palette read from
   `tokens.css`), to `dist/client/og/<path>.png`. The layout points `og:image`
   there unless a page passes `ogImage`.
 - **Icons**: `public/favicon.svg` follows the color scheme;
@@ -237,6 +240,10 @@ locally, export them before `bun run build`. They are read in Node when
 | `PUBLIC_TURNSTILE_SITE_KEY` | Site key of the Turnstile widget used by the CV generator form. |
 
 ## CV generator
+
+**Paused since 22 December 2026**: `/cv` shows the CV without the form or a PDF
+button, and the endpoint is pinned off in `wrangler.jsonc`. What follows
+describes it when enabled; see the note in ADR 0009 to resume it.
 
 `/cv` and `/en/cv` can tailor the CV to a pasted job posting: Claude picks
 and lightly rephrases verified highlights from `src/data/resume.{es,en}.json`

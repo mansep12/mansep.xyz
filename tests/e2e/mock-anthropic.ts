@@ -74,7 +74,7 @@ function selection(request: MessagesRequest) {
     [];
   const system = request.system ?? "";
   const pick = (prefix: string) => ids.filter((id) => id.startsWith(prefix));
-  const projects = [...pick("password-manager."), ...pick("nodus.")].slice(0, 3);
+  const projects = [...pick("quipu."), ...pick("nodus.")].slice(0, 3);
   const work = [...pick("dimacofi.rpa."), ...pick("clcert.")].slice(0, 3);
   const first = projects[0] ?? ids[0] ?? "";
   return {

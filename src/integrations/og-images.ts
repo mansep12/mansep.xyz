@@ -71,18 +71,18 @@ interface FontSpec {
 // Satori reads TTF, OTF and WOFF, not WOFF2: use Fontsource's .woff files.
 const FONT_SPECS: readonly FontSpec[] = [
   {
-    name: "Plex Sans",
-    file: "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff",
+    name: "STIX Two Text",
+    file: "@fontsource/stix-two-text/files/stix-two-text-latin-400-normal.woff",
     weight: 400,
   },
   {
-    name: "Plex Sans",
-    file: "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff",
+    name: "STIX Two Text",
+    file: "@fontsource/stix-two-text/files/stix-two-text-latin-600-normal.woff",
     weight: 600,
   },
   {
-    name: "Plex Mono",
-    file: "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff",
+    name: "Departure Mono",
+    file: "@fontsource/departure-mono/files/departure-mono-latin-400-normal.woff",
     weight: 400,
   },
 ];
@@ -121,25 +121,20 @@ function titleSize(title: string): number {
   return 52;
 }
 
-/** Three ledger nodes on a rule: the site's only ornament. */
-function nodeMotif(palette: OgPalette): Node {
-  const dot = (color: string, filled: boolean) =>
-    h("div", {
-      boxSizing: "border-box",
-      width: 20,
-      height: 20,
-      borderRadius: "50%",
-      border: `3px solid ${color}`,
-      backgroundColor: filled ? color : palette.bg,
-    });
-  const link = h("div", { width: 44, height: 3, backgroundColor: palette.border });
-  return h("div", { display: "flex", alignItems: "center" }, [
-    dot(palette.border, false),
-    link,
-    dot(palette.accent, true),
-    { ...link },
-    dot(palette.highlight, false),
-  ]);
+/** The site's halftone rule: a row of small checkered blocks. */
+function halftoneRule(palette: OgPalette): Node {
+  const blocks = Array.from({ length: 40 }, () =>
+    h("div", { display: "flex", flexWrap: "wrap", width: 18, height: 18 }, [
+      ...Array.from({ length: 9 }, (_, index) =>
+        h("div", {
+          width: 6,
+          height: 6,
+          backgroundColor: index % 2 === 0 ? palette.muted : palette.bg,
+        }),
+      ),
+    ]),
+  );
+  return h("div", { display: "flex", justifyContent: "space-between" }, blocks);
 }
 
 export function ogCardTree(card: OgCard, palette: OgPalette): Node {
@@ -158,21 +153,23 @@ export function ogCardTree(card: OgCard, palette: OgPalette): Node {
       padding: "72px 80px 64px",
       backgroundColor: palette.bg,
       color: palette.text,
-      fontFamily: "Plex Sans",
+      fontFamily: "STIX Two Text",
     },
     [
       h("div", { display: "flex", justifyContent: "space-between", alignItems: "center" }, [
-        h("div", { fontSize: 32, fontWeight: 600 }, site.name),
-        h("div", { fontFamily: "Plex Mono", fontSize: 24, color: palette.muted }, card.locale),
+        h("div", { fontFamily: "Departure Mono", fontSize: 28, color: palette.accent }, domain),
+        h("div", { fontFamily: "Departure Mono", fontSize: 24, color: palette.muted }, card.locale),
       ]),
       h("div", { display: "flex", flexDirection: "column", gap: 20 }, [
         h(
           "div",
           {
             fontSize: titleSize(card.title),
-            fontWeight: 600,
             lineHeight: 1.12,
             letterSpacing: -1,
+            ...(card.subtitle
+              ? { fontFamily: "Departure Mono", color: palette.accent }
+              : { fontWeight: 600 }),
             lineClamp: 3,
           },
           card.title,
@@ -181,23 +178,13 @@ export function ogCardTree(card: OgCard, palette: OgPalette): Node {
           ? [h("div", { fontSize: 32, lineHeight: 1.35, color: palette.muted }, card.subtitle)]
           : []),
       ]),
-      h(
-        "div",
-        {
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          paddingTop: 28,
-          borderTop: `2px solid ${palette.border}`,
-        },
-        [
-          h("div", { display: "flex", fontFamily: "Plex Mono", fontSize: 28 }, [
-            h("span", { color: palette.text }, domain),
-            h("span", { color: palette.muted }, path),
-          ]),
-          nodeMotif(palette),
-        ],
-      ),
+      h("div", { display: "flex", flexDirection: "column", gap: 28 }, [
+        halftoneRule(palette),
+        h("div", { display: "flex", justifyContent: "space-between", fontSize: 28 }, [
+          h("span", {}, card.subtitle ? "" : site.name),
+          h("span", { fontFamily: "Departure Mono", fontSize: 24, color: palette.muted }, path),
+        ]),
+      ]),
     ],
   );
 }

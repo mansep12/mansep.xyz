@@ -16,14 +16,14 @@ const SIZE = 180;
 const root = new URL("../", import.meta.url);
 
 const tokens = parseColorTokens(await readFile(new URL("src/styles/tokens.css", root), "utf8"));
-const ink = colorToken(tokens, "text").light;
+const ink = colorToken(tokens, "accent").light;
 const paper = colorToken(tokens, "bg").light;
 
 // Same "M" as public/favicon.svg, a little smaller inside the full square.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect width="32" height="32" fill="${ink}" />
-  <path transform="translate(16 16) scale(0.8) translate(-16 -16)" d="M8.5 23.5V9l7.5 9 7.5-9v14.5"
-    fill="none" stroke="${paper}" stroke-width="3.2" stroke-linejoin="miter" />
+  <path transform="translate(16 16) scale(0.8) translate(-16 -16)" fill="${paper}"
+    d="M6 4h4v4h-4zM22 4h4v4h-4zM6 8h4v4h-4zM10 8h4v4h-4zM18 8h4v4h-4zM22 8h4v4h-4zM6 12h4v4h-4zM14 12h4v4h-4zM22 12h4v4h-4zM6 16h4v4h-4zM22 16h4v4h-4zM6 20h4v4h-4zM22 20h4v4h-4zM6 24h4v4h-4zM22 24h4v4h-4z" />
 </svg>`;
 
 const png = new Resvg(svg, { fitTo: { mode: "width", value: SIZE } }).render().asPng();

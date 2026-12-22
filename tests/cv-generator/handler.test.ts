@@ -34,7 +34,7 @@ const usage = (model: string): CallUsage => ({
 
 const selection = {
   summary: {
-    text: "I build backends and smart contracts where signatures, privacy and data provenance matter.",
+    text: "I’m a software developer focused on backend, specializing in applied cryptography and security.",
     source_ids: ["basics.summary"],
   },
   sections: [
@@ -42,9 +42,9 @@ const selection = {
       section: "projects",
       items: [
         {
-          source_id: "password-manager.crypto.01",
+          source_id: "quipu.proofs.01",
           rewrite:
-            "In the password manager, encrypted everything in the browser with the Web Crypto API, using PBKDF2, AES and RSA-OAEP.",
+            "Implemented Quipu’s Soroban contract in Rust, which verifies zero-knowledge proofs created on each worker’s phone.",
         },
         { source_id: "made.up.01", rewrite: "Founded a unicorn." },
         {
@@ -58,9 +58,7 @@ const selection = {
       items: [{ source_id: "dimacofi.rpa.02", rewrite: "Designed the Python workflow." }],
     },
   ],
-  rationale: [
-    { source_id: "password-manager.crypto.01", reason: "The role asks for applied cryptography." },
-  ],
+  rationale: [{ source_id: "quipu.proofs.01", reason: "The role asks for applied cryptography." }],
 };
 
 interface Calls {
@@ -326,7 +324,7 @@ describe("handleCvRequest: success", () => {
 
     // The invented id is gone; the invented audit fell back to the original text.
     expect(success.items.map((item) => item.id)).toEqual([
-      "password-manager.crypto.01",
+      "quipu.proofs.01",
       "nodus.settlement.01",
       "dimacofi.rpa.02",
     ]);
@@ -341,7 +339,7 @@ describe("handleCvRequest: success", () => {
 
     expect(success.sectionOrder).toEqual(["projects", "work"]);
     expect(success.rationale).toEqual([
-      { id: "password-manager.crypto.01", reason: "The role asks for applied cryptography." },
+      { id: "quipu.proofs.01", reason: "The role asks for applied cryptography." },
     ]);
     expect(success.disclosure).toBe(cvGeneratorCopy.en.disclosure);
     expect(success.remainingToday).toBe(2);
@@ -376,7 +374,7 @@ describe("handleCvRequest: success", () => {
       lang: "en",
       outcome: "ok",
       status: 200,
-      selected_ids: ["password-manager.crypto.01", "nodus.settlement.01", "dimacofi.rpa.02"],
+      selected_ids: ["quipu.proofs.01", "nodus.settlement.01", "dimacofi.rpa.02"],
       rewrite_fallbacks: 1,
       screening: { model: "claude-haiku-5-5", inputTokens: 1000 },
       selection: { model: "claude-sonnet-5-5", outputTokens: 100 },

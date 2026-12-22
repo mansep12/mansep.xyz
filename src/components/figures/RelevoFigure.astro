@@ -1,0 +1,101 @@
+---
+/**
+ * Relevo: a machine with eight slots, all taken. A background agent saves its
+ * progress and gives its slot to something urgent, then waits in the queue.
+ * Played, the swap happens: the urgent work comes in, leaves, and the agent
+ * goes back to its slot.
+ */
+import type { Lang } from "../../i18n/locales";
+import Callout from "./Callout.astro";
+import IsoBox from "./IsoBox.astro";
+import { line, projection } from "./iso";
+import Plate from "./Plate.astro";
+
+interface Props {
+  lang: Lang;
+  number: number;
+}
+
+const { lang, number } = Astro.props;
+
+const text = {
+  es: {
+    title: "Cómo Relevo le abre paso a lo urgente",
+    desc: "Una máquina con ocho cupos, siete ocupados por agentes de fondo. Una tarea urgente baja hacia el cupo que acaba de quedar libre. El agente que lo ocupaba, con su avance guardado, pasa a la cola para retomar después.",
+    urgent: ["Entra lo", "urgente"],
+    slots: ["8 cupos"],
+    yields: ["Cede su cupo", "y espera"],
+    resumes: ["Retoma", "donde iba"],
+  },
+  en: {
+    title: "How Relevo makes way for urgent work",
+    desc: "A machine with eight slots, seven of them taken by background agents. An urgent task comes down into the slot that was just freed. The agent that held it, with its progress saved, moves to the queue to resume later.",
+    urgent: ["Urgent work", "comes in"],
+    slots: ["8 slots"],
+    yields: ["Gives up its", "slot and waits"],
+    resumes: ["Resumes where", "it left off"],
+  },
+}[lang];
+
+const at = projection(196, 74, 24);
+const FREE = { x: 2, y: 1 };
+const HEIGHTS = [26, 34, 20, 30, 24, 18, 0, 28];
+const slots = HEIGHTS.map((h, index) => ({ x: index % 4, y: Math.floor(index / 4), h }));
+const STEP = 1.25;
+const place = (x: number, y: number) => ({
+  x: x * STEP + 0.2,
+  y: y * STEP + 0.2,
+  w: 0.85,
+  d: 0.85,
+});
+const free = place(FREE.x, FREE.y);
+const center = (box: { x: number; y: number }, z: number) => at(box.x + 0.425, box.y + 0.425, z);
+const parked = { x: free.x, y: 4.1, w: 0.85, d: 0.85 };
+/** From the queue back to the slot, and from above the machine into the slot. */
+const inSlot = at(free.x, free.y);
+const inQueue = at(parked.x, parked.y, -9);
+const HOVER = 62;
+const toSlot = [inSlot[0] - inQueue[0], inSlot[1] - inQueue[1]].map((n) => n.toFixed(2)).join(" ");
+---
+
+<Plate lang={lang} id="fig-relevo" number={number} name="Relevo" height={292} title={text.title} desc={text.desc}>
+  <IsoBox at={at} box={{ x: 0, y: 3.8, z: -14, w: 4 * STEP + 0.2, d: 1.45, h: 5 }} tone="paper" />
+  {[0, 1].map((x) => <IsoBox at={at} box={{ x: x * STEP + 0.2, y: 4.1, z: -9, w: 0.85, d: 0.85, h: 16 + x * 6 }} tone="paper" />)}
+  <IsoBox at={at} box={{ x: 0, y: 0, z: -14, w: 4 * STEP + 0.2, d: 2 * STEP + 0.2, h: 14 }} tone="paper" />
+  <path class="f-guide" d={line(at(free.x + 0.42, free.y + 0.85), at(parked.x + 0.42, parked.y, -9))}></path>
+  {
+    slots.map(({ x, y, h }) => (
+      <>
+        <IsoBox at={at} box={place(x, y)} tone="ghost" />
+        {h > 0 ? (
+          <IsoBox at={at} box={{ ...place(x, y), h }} tone="pale" />
+        ) : (
+          <>
+            <g class="agent" data-to-slot={toSlot}>
+              <IsoBox at={at} box={{ ...parked, z: -9, h: 24 }} tone="mid" />
+            </g>
+            <g class="urgent" data-drop={HOVER}>
+              <path class="f-guide" d={line(center(free, HOVER), center(free, 0))} />
+              <IsoBox at={at} box={{ ...free, z: HOVER, h: 30 }} tone="solid" />
+            </g>
+          </>
+        )}
+      </>
+    ))
+  }
+
+  <g class="comes-in">
+    <Callout x={292} y={34} lines={text.urgent} to={[[288, 36], [262, 36], center(free, 86)]} />
+  </g>
+  <Callout x={330} y={128} lines={text.slots} to={[[327, 125], [312, 125], at(5.1, 0.4)]} />
+  <g class="yields">
+    <Callout x={262} y={262} lines={text.yields} to={[[258, 259], [214, 259], at(parked.x + 0.6, parked.y + 0.85, 4)]} />
+  </g>
+  <g class="resumes f-later">
+    <Callout x={262} y={262} lines={text.resumes} to={[[258, 259], [240, 259], at(free.x + 0.6, free.y + 0.85, 6)]} />
+  </g>
+</Plate>
+
+<script>
+  import "../../scripts/figures/relevo";
+</script>

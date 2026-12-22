@@ -1,0 +1,265 @@
+---
+/**
+ * The frame of every figure: a dot-grid plate with its number and name up
+ * the sides, an SVG with <title> and <desc>, and a caption slot. Figures are
+ * drawn in a 400 unit wide viewBox so their labels stay readable on a phone.
+ * The markup is the finished drawing; src/scripts/figures animates it and
+ * shows the button that pauses it. Parts with class f-later only appear while
+ * it plays.
+ * A figure that overrides a rule below needs a more specific selector: the
+ * order of the stylesheets differs between pages.
+ */
+import type { Lang } from "../../i18n/locales";
+import { useTranslations } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  /** Unique per page; prefixes the ids of the title and desc. */
+  id: string;
+  /** Position on the page, printed as FIG_001. */
+  number: number;
+  name: string;
+  height: number;
+  title: string;
+  /** Full description for assistive technology. */
+  desc: string;
+}
+
+const { lang, id, number, name, height, title, desc } = Astro.props;
+const t = useTranslations(lang);
+const figureNumber = `FIG_${String(number).padStart(3, "0")}`;
+---
+
+<figure class="plate" data-figure={id}>
+  <div class="sheet">
+    <span class="side start" aria-hidden="true">{figureNumber}</span>
+    <span class="side end" aria-hidden="true">[ {name} ]</span>
+    <svg
+      viewBox={`0 0 400 ${height}`}
+      width="400"
+      height={height}
+      role="img"
+      aria-labelledby={`${id}-title ${id}-desc`}
+    >
+      <title id={`${id}-title`}>{title}</title>
+      <desc id={`${id}-desc`}>{desc}</desc>
+      <slot />
+    </svg>
+    <button
+      type="button"
+      data-figure-toggle
+      data-label-play={t("figure.play")}
+      data-label-pause={t("figure.pause")}
+      hidden
+    >
+      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+        <path class="play" d="M3 1.5L10 6L3 10.5Z"></path>
+        <path class="pause" d="M3 2H5V10H3ZM7 2H9V10H7Z"></path>
+      </svg>
+    </button>
+  </div>
+  {
+    Astro.slots.has("caption") && (
+      <figcaption>
+        <slot name="caption" />
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  @layer components {
+    .plate {
+      display: grid;
+      gap: var(--space-xs);
+      min-inline-size: 0;
+    }
+
+    .sheet {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      padding: var(--space-2xs) 1.5rem;
+      background-image: radial-gradient(circle, var(--fig-dot) 0.6px, transparent 0.9px);
+      background-size: 7px 7px;
+    }
+
+    .side {
+      /* Physical sides: logical ones follow the label's own vertical writing. */
+      position: absolute;
+      top: var(--space-2xs);
+      color: var(--color-muted);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      line-height: 1;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    .start {
+      left: 0.25rem;
+    }
+
+    .end {
+      right: 0.25rem;
+    }
+
+    .sheet > svg {
+      inline-size: 100%;
+      max-inline-size: 33rem;
+      overflow: visible;
+    }
+
+    button {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: grid;
+      place-items: center;
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--color-muted);
+      cursor: pointer;
+      transition: color var(--duration) var(--ease);
+    }
+
+    button:hover {
+      color: var(--color-accent);
+    }
+
+    button[hidden] {
+      display: none;
+    }
+
+    button path {
+      fill: currentColor;
+    }
+
+    button[data-playing] .play,
+    button:not([data-playing]) .pause {
+      display: none;
+    }
+
+    figcaption {
+      color: var(--color-muted);
+      font-size: var(--step--1);
+      line-height: var(--leading-snug);
+    }
+
+    .plate :global(.f-box path) {
+      stroke: var(--color-accent);
+      stroke-width: 0.9;
+      stroke-linejoin: round;
+    }
+
+    .plate :global(.f-box .top) {
+      fill: var(--fig-0);
+    }
+
+    .plate :global(.f-box :is(.left, .right)) {
+      fill: var(--fig-1);
+    }
+
+    .plate :global(.f-box.pale .top) {
+      fill: var(--fig-1);
+    }
+
+    .plate :global(.f-box.pale .left) {
+      fill: var(--fig-2);
+    }
+
+    .plate :global(.f-box.mid :is(.top, .right)) {
+      fill: var(--fig-2);
+    }
+
+    .plate :global(.f-box:is(.mid, .solid) .left) {
+      fill: var(--fig-3);
+    }
+
+    .plate :global(.f-box.solid .top) {
+      fill: var(--fig-3);
+    }
+
+    .plate :global(.f-box.solid .right) {
+      fill: var(--fig-2);
+    }
+
+    .plate :global(.f-box.risk path) {
+      fill: var(--fig-risk);
+      stroke: var(--color-highlight);
+    }
+
+    .plate :global(.f-box.ghost path) {
+      fill: none;
+      stroke-dasharray: 3 2.5;
+    }
+
+    .plate :global(.f-guide) {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 0.8;
+      stroke-dasharray: 5 3;
+    }
+
+    .plate :global(.f-guide.risk) {
+      stroke: var(--color-highlight);
+    }
+
+    .plate :global(.f-callout path) {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 0.8;
+    }
+
+    .plate :global(.f-callout circle) {
+      fill: var(--color-accent);
+    }
+
+    .plate :global(.f-callout text),
+    .plate :global(.f-text) {
+      fill: var(--color-accent);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    /* The drawing shrinks on a phone; its labels shrink less. */
+    @media (max-width: 40rem) {
+      .plate :global(.f-callout text),
+      .plate :global(.f-text) {
+        font-size: 12px;
+      }
+    }
+
+    .plate :global(.f-later) {
+      opacity: 0;
+    }
+
+    /* Bars grow from their left end. */
+    .plate :global(.f-bar) {
+      transform-box: fill-box;
+      transform-origin: left center;
+    }
+
+    /* Marks scale from their own center. */
+    .plate :global(.f-pop) {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .plate :global(.f-text.risk) {
+      fill: var(--color-highlight);
+    }
+
+    .plate :global(.f-callout.risk path) {
+      stroke: var(--color-highlight);
+    }
+
+    .plate :global(.f-callout.risk :is(circle, text)) {
+      fill: var(--color-highlight);
+    }
+  }
+</style>

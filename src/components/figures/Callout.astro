@@ -1,0 +1,30 @@
+---
+/** A label with a leader line that ends in a dot on the part it names. */
+interface Props {
+  /** Baseline of the first line. */
+  x: number;
+  y: number;
+  lines: readonly string[];
+  anchor?: "start" | "middle" | "end";
+  /** Leader line path, from the label to the part. */
+  to?: readonly (readonly [number, number])[];
+  risk?: boolean;
+}
+
+const { x, y, lines, anchor = "start", to, risk } = Astro.props;
+const end = to?.at(-1);
+---
+
+<g class:list={["f-callout", { risk }]}>
+  {to && <path d={`M${to.map(([px, py]) => `${px} ${py}`).join("L")}`} />}
+  {end && <circle cx={end[0]} cy={end[1]} r="1.8" />}
+  <text x={x} y={y} text-anchor={anchor}>
+    {
+      lines.map((text, index) => (
+        <tspan x={x} dy={index === 0 ? 0 : 12}>
+          {text}
+        </tspan>
+      ))
+    }
+  </text>
+</g>

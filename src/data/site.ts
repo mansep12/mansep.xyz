@@ -17,7 +17,6 @@ export interface SiteConfig {
   readonly name: string;
   /** One-line professional description; the same English text in both locales. */
   readonly tagline: string;
-  readonly location: string;
   /** IANA time zone name. */
   readonly timeZone: string;
   /** Public contact address. Change it here only. */
@@ -35,7 +34,6 @@ export const site = {
   url: "https://mansep.xyz",
   name: "Manuel Sepúlveda",
   tagline: "Software engineer · backend, applied cryptography and security",
-  location: "Santiago, Chile",
   timeZone: "America/Santiago",
   email: "contact@mansep.xyz",
   links: {

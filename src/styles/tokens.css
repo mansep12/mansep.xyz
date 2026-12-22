@@ -1,6 +1,7 @@
 /*
- * Design tokens, provisional direction "Ledger": ink on paper in light mode,
- * deep green (never black) in dark mode, amber only for emphasis.
+ * Design tokens, direction "Manual": a printed technical manual. Black serif
+ * text on white, one blue ink for links and figures, pixel lettering for
+ * labels and data, red only for risk and errors. Dark mode is a blueprint.
  *
  * Components use the semantic --color-* tokens only. Each one resolves per
  * color scheme through light-dark(); the scheme follows the system unless
@@ -18,22 +19,30 @@
     color-scheme: light dark;
 
     /* Color */
-    --color-bg: light-dark(#f4f1e8, #0f1a16);
-    --color-surface: light-dark(#fbf9f3, #16241e);
-    --color-border: light-dark(#d9d3c4, #263730);
-    --color-text: light-dark(#16241e, #ece8dc);
-    --color-muted: light-dark(#4e5e55, #a9b8ae);
-    --color-accent: light-dark(#2f6b4a, #6fae86);
-    --color-highlight: light-dark(#8a5a0e, #e3a857);
+    --color-bg: light-dark(#fbfbfc, #0c0f1c);
+    --color-surface: light-dark(#f2f4fb, #131830);
+    --color-border: light-dark(#d3d8e8, #2b3357);
+    --color-text: light-dark(#0b0d14, #e8eaf4);
+    --color-muted: light-dark(#555b6e, #a5acc6);
+    --color-accent: light-dark(#1f3fd6, #9aacff);
+    --color-highlight: light-dark(#b8301a, #ff9d88);
     --color-focus: var(--color-accent);
-    --color-selection: light-dark(#d5e4d9, #2a4a3a);
+    --color-selection: light-dark(#d6deff, #2a3a8c);
+
+    /* Figure fills, from paper to solid ink; strokes use --color-accent. */
+    --fig-0: light-dark(#ffffff, #0f1427);
+    --fig-1: light-dark(#e8edff, #1b2450);
+    --fig-2: light-dark(#a3b4ff, #3a4eb4);
+    --fig-3: light-dark(#1f3fd6, #9aacff);
+    --fig-risk: light-dark(#fce0da, #6b2c22);
+    --fig-dot: light-dark(#ccd3ea, #283055);
 
     /* Typography */
-    /* --font-plex-* come from the Fonts API (astro.config.ts) and already
+    /* --font-stix and --font-departure come from the Fonts API (astro.config.ts) and already
        include metric-matched fallbacks; the system stacks cover pages that
        do not render <Font>. */
-    --font-sans: var(--font-plex-sans, system-ui, sans-serif);
-    --font-mono: var(--font-plex-mono, ui-monospace, monospace);
+    --font-text: var(--font-stix, "Times New Roman", serif);
+    --font-mono: var(--font-departure, ui-monospace, monospace);
     --font-weight-regular: 400;
     --font-weight-medium: 500;
     --font-weight-bold: 600;
@@ -44,6 +53,7 @@
     /* Fluid type scale: 1.2 ratio at 360px, 1.25 at 1240px (Utopia method). */
     --step--2: clamp(0.6944rem, 0.684rem + 0.0465vw, 0.72rem);
     --step--1: clamp(0.8333rem, 0.8061rem + 0.1212vw, 0.9rem);
+    --label: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
     --step-0: clamp(1rem, 0.9489rem + 0.2273vw, 1.125rem);
     --step-1: clamp(1.2rem, 1.1156rem + 0.375vw, 1.4062rem);
     --step-2: clamp(1.44rem, 1.31rem + 0.5778vw, 1.7578rem);
@@ -63,16 +73,16 @@
     --space-3xl: clamp(6rem, 5.6932rem + 1.3636vw, 6.75rem);
 
     /* Layout */
-    --measure: 68ch;
+    --measure: 40rem;
     --container-wide: 72rem;
     --gutter: var(--space-s);
-    --radius: 0.25rem;
+    --radius: 0;
     --border-width: 1px;
     --focus-ring: 2px solid var(--color-focus);
     --focus-offset: 3px;
 
-    /* Motion: color changes only, never longer than this. Every transition
-       uses --duration, so reduced motion turns them all off here. */
+    /* Motion: color changes only; reduced motion turns them off here. The
+       figures have their own player (src/scripts/figures). */
     --duration: 150ms;
     --ease: ease-out;
   }

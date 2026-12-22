@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>Manuel Sepúlveda</title>
   <style>
-    rect { fill: #16241e; }
-    path { stroke: #f4f1e8; }
+    rect { fill: #1f3fd6; }
+    path { fill: #fbfbfc; }
     @media (prefers-color-scheme: dark) {
-      rect { fill: #ece8dc; }
-      path { stroke: #0f1a16; }
+      rect { fill: #9aacff; }
+      path { fill: #0c0f1c; }
     }
   </style>
-  <rect width="32" height="32" rx="6" />
-  <path d="M8.5 23.5V9l7.5 9 7.5-9v14.5" fill="none" stroke-width="3.2" stroke-linejoin="miter" />
+  <rect width="32" height="32" />
+  <path d="M6 4h4v4h-4zM22 4h4v4h-4zM6 8h4v4h-4zM10 8h4v4h-4zM18 8h4v4h-4zM22 8h4v4h-4zM6 12h4v4h-4zM14 12h4v4h-4zM22 12h4v4h-4zM6 16h4v4h-4zM22 16h4v4h-4zM6 20h4v4h-4zM22 20h4v4h-4zM6 24h4v4h-4zM22 24h4v4h-4z" />
 </svg>

@@ -1,0 +1,143 @@
+---
+/**
+ * The CV on a time axis: studies and jobs as bars, computed from the resume.
+ * Open ranges run to the build date. Screen only.
+ */
+import type { Resume } from "../../data/resume.schema";
+import { site } from "../../data/site";
+import type { Lang } from "../../i18n/locales";
+import { useTranslations } from "../../i18n/ui";
+import { formatDateRange, isoYearMonth } from "../../lib/dates";
+
+interface Props {
+  lang: Lang;
+  resume: Resume;
+}
+
+const { lang, resume } = Astro.props;
+const t = useTranslations(lang);
+
+/** Years as a decimal: "2026-07" is 2026.5. */
+function toYears(date: string): number {
+  const [year = "0", month = "1"] = date.split("-");
+  return Number(year) + (Number(month) - 1) / 12;
+}
+
+const today = isoYearMonth(new Date(), site.timeZone);
+const ranges = [
+  ...resume.education.map((item) => ({
+    label: item.studyType ?? item.area ?? item.institution,
+    start: item.startDate,
+    end: item.endDate,
+    kind: "study",
+  })),
+  ...resume.work.map((item) => ({
+    label: item.name,
+    start: item.startDate,
+    end: item.endDate,
+    kind: "work",
+  })),
+]
+  .flatMap(({ start, ...rest }) => (start ? [{ start, ...rest }] : []))
+  .sort((a, b) => toYears(a.start) - toYears(b.start));
+
+const firstYear = Math.floor(Math.min(...ranges.map(({ start }) => toYears(start))));
+const lastYear = Math.floor(toYears(today)) + 1;
+const years = Array.from({ length: lastYear - firstYear }, (_, index) => firstYear + index);
+const percent = (value: number) =>
+  `${(((value - firstYear) / (lastYear - firstYear)) * 100).toFixed(2)}%`;
+/** A closed range includes its last month. */
+const endOf = (end: string | undefined) => toYears(end ?? today) + 1 / 12;
+---
+
+<figure class="timeline" data-print-hidden>
+  <figcaption class="visually-hidden">{t("cv.timeline")}</figcaption>
+  <div class="row axis" aria-hidden="true">
+    <span></span>
+    <svg height="16">
+      {years.map((year) => <text x={percent(year)} y="12">{year}</text>)}
+    </svg>
+  </div>
+  <ul role="list">
+    {
+      ranges.map(({ label, start, end, kind }) => (
+        <li class="row">
+          <span>
+            {label}
+            <span class="visually-hidden">: {formatDateRange(start, end, lang)}</span>
+          </span>
+          <svg height="20" aria-hidden="true">
+            {years.map((year) => <line class="tick" x1={percent(year)} x2={percent(year)} y1="0" y2="20" />)}
+            <svg x={percent(toYears(start))} width={percent(firstYear + endOf(end) - toYears(start))} height="20">
+              <rect class:list={["bar", kind, { open: !end }]} x="0.5" y="4" width="100%" height="12" />
+            </svg>
+          </svg>
+        </li>
+      ))
+    }
+  </ul>
+</figure>
+
+<style>
+  @layer components {
+    .timeline {
+      padding: var(--space-xs) var(--space-s) var(--space-s);
+      background-image: radial-gradient(circle, var(--fig-dot) 0.6px, transparent 0.9px);
+      background-size: 7px 7px;
+      font-size: var(--step--1);
+      line-height: var(--leading-snug);
+    }
+
+    ul {
+      margin-block-start: var(--space-2xs);
+      display: grid;
+      gap: var(--space-2xs);
+    }
+
+    .row {
+      display: grid;
+      gap: 0 var(--space-s);
+      align-items: center;
+    }
+
+    svg {
+      inline-size: 100%;
+      overflow: visible;
+    }
+
+    svg svg {
+      inline-size: auto;
+    }
+
+    text {
+      fill: var(--color-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .tick {
+      stroke: var(--fig-2);
+      stroke-width: 0.8;
+      stroke-dasharray: 2 3;
+    }
+
+    .bar {
+      stroke: var(--color-accent);
+      stroke-width: 1;
+    }
+
+    .bar.study {
+      fill: var(--fig-1);
+    }
+
+    .bar.work {
+      fill: var(--fig-2);
+    }
+
+    @media (min-width: 40rem) {
+      .row {
+        grid-template-columns: 15rem minmax(0, 1fr);
+      }
+    }
+  }
+</style>

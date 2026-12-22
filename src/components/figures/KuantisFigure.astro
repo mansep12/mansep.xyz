@@ -1,0 +1,153 @@
+---
+/**
+ * Kuantis: a document, the mask proposed over it (a person reviews it) and
+ * the copy that goes out, as three stacked sheets. Played, a scan finds the
+ * personal data, the marks rise to the review and then black out the copy.
+ */
+import type { Lang } from "../../i18n/locales";
+import Callout from "./Callout.astro";
+import IsoBox from "./IsoBox.astro";
+import { line, projection } from "./iso";
+import Plate from "./Plate.astro";
+
+interface Props {
+  lang: Lang;
+  number: number;
+}
+
+const { lang, number } = Astro.props;
+
+const text = {
+  es: {
+    title: "Las tres capas de un documento en Kuantis",
+    desc: "Tres hojas apiladas. Abajo, el documento original con datos personales entre sus líneas. Al medio, solo las marcas de lo que se propone ocultar, que una persona revisa. Arriba, la copia que sale, con esos datos tachados.",
+    copy: ["Copia que", "sale"],
+    mask: ["Una persona", "revisa"],
+    original: ["Documento", "original"],
+  },
+  en: {
+    title: "The three layers of a document in Kuantis",
+    desc: "Three stacked sheets. At the bottom, the original document with personal data among its lines. In the middle, only the marks of what should be hidden, which a person reviews. At the top, the copy that goes out, with that data blacked out.",
+    copy: ["Copy that", "goes out"],
+    mask: ["A person", "reviews it"],
+    original: ["Original", "document"],
+  },
+}[lang];
+
+/** Lines of text as [start, length, personal data?] runs along x. */
+const rows: readonly (readonly (readonly [number, number, boolean])[])[] = [
+  [[0.6, 3.2, false]],
+  [
+    [0.6, 1.2, false],
+    [2, 2.6, true],
+  ],
+  [
+    [0.6, 0.9, false],
+    [1.7, 1.8, true],
+    [3.7, 2.6, false],
+  ],
+  [[0.6, 5.8, false]],
+  [
+    [0.6, 2.4, false],
+    [3.2, 2.2, true],
+    [5.6, 0.9, false],
+  ],
+  [[0.6, 4.6, false]],
+  [
+    [0.6, 1.5, true],
+    [2.3, 3.4, false],
+  ],
+];
+const runs = rows.flatMap((row, index) =>
+  row.map(([x, w, personal]) => ({ box: { x, y: 0.8 + index, w, d: 0.42 }, personal })),
+);
+const personal = runs.filter((run) => run.personal).map(({ box }) => box);
+
+const GAP = 80;
+const top = projection(196, 18, 14.5);
+const middle = projection(196, 18 + GAP, 14.5);
+const bottom = projection(196, 18 + 2 * GAP, 14.5);
+const page = { x: 0, y: 0, z: -2, w: 7.2, d: 8.2, h: 2 };
+const corners = [
+  [0, 8.2],
+  [7.2, 0],
+  [7.2, 8.2],
+] as const;
+/** How far the scan line travels down the page. */
+const sweep = [bottom(0, page.d)[0] - bottom(0, 0)[0], bottom(0, page.d)[1] - bottom(0, 0)[1]]
+  .map((n) => n.toFixed(2))
+  .join(" ");
+---
+
+<Plate lang={lang} id="fig-kuantis" number={number} name="Kuantis" height={292} title={text.title} desc={text.desc}>
+  <IsoBox at={bottom} box={page} />
+  {runs.map(({ box }) => <IsoBox at={bottom} box={box} tone="mid" />)}
+  {
+    personal.map((box) => (
+      <g class="found" data-row={box.y}>
+        <IsoBox at={bottom} box={box} tone="risk" />
+      </g>
+    ))
+  }
+  <path class="scan f-later" data-sweep={sweep} d={line(bottom(-0.4, 0), bottom(page.w + 0.4, 0))}></path>
+  {corners.map(([x, y]) => <path class="f-guide" d={line(middle(x, y), bottom(x, y))} />)}
+  <g class="film">
+    <IsoBox at={middle} box={{ ...page, z: 0, h: 0 }} />
+  </g>
+  {
+    personal.map((box) => (
+      <g class="proposed" data-from={GAP}>
+        <IsoBox at={middle} box={{ ...box, h: 3 }} tone="pale" />
+      </g>
+    ))
+  }
+  {corners.map(([x, y]) => <path class="f-guide" d={line(top(x, y), middle(x, y))} />)}
+  <g class="copy">
+    <IsoBox at={top} box={page} />
+    {runs.filter((run) => !run.personal).map(({ box }) => <IsoBox at={top} box={box} tone="mid" />)}
+  </g>
+  {
+    personal.map((box) => (
+      <g class="hidden-data" data-from={GAP}>
+        <IsoBox at={top} box={box} tone="solid" />
+      </g>
+    ))
+  }
+
+  <Callout x={312} y={42} lines={text.copy} to={[[308, 44], [268, 44], top(5.6, 2.4)]} />
+  <Callout x={312} y={42 + GAP} lines={text.mask} to={[[308, 44 + GAP], [272, 44 + GAP], middle(4.4, 2, 3)]} />
+  <g class="approved f-pop">
+    <rect x="312" y={42 + GAP + 20} width="16" height="16"></rect>
+    <path d={`M315.5 ${42 + GAP + 28}l3.5 4l6 -8`}></path>
+  </g>
+  <Callout x={312} y={42 + 2 * GAP} lines={text.original} to={[[308, 44 + 2 * GAP], [272, 44 + 2 * GAP], bottom(5.8, 3)]} />
+</Plate>
+
+<script>
+  import "../../scripts/figures/kuantis";
+</script>
+
+<style>
+  @layer components {
+    .film :global(.f-box path.top) {
+      fill: var(--color-bg);
+      fill-opacity: 0.72;
+      stroke-dasharray: 4 2;
+    }
+
+    .scan {
+      stroke: var(--color-highlight);
+      stroke-width: 2.4;
+    }
+
+    .approved rect {
+      fill: var(--fig-3);
+    }
+
+    .approved path {
+      fill: none;
+      stroke: var(--color-bg);
+      stroke-width: 2;
+    }
+  }
+</style>

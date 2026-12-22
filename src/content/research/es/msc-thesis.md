@@ -1,6 +1,6 @@
 ---
 title: "Publicación segura de estadísticas agregadas en votación electrónica verificable"
-summary: "Mi tesis diseña un mecanismo criptográfico para publicar estadísticas de una votación electrónica verificable sin comprometer el secreto del voto."
+summary: "Cómo publicar las estadísticas de una votación electrónica sin que revelen por quién votó cada persona."
 institution: "CLCERT, Universidad de Chile"
 advisors: ["Alejandro Hevia", "Camilo Gómez"]
 status: "Aprobada; queda la defensa."
@@ -20,8 +20,10 @@ Además del total, a una organización le suele interesar publicar estadísticas
 
 Una salida simple es que la autoridad electoral revise los datos en privado y decida qué publicar. Pero entonces hay que confiar en ella: nadie más puede comprobar que esas estadísticas salen de los votos realmente emitidos. Una votación verificable existe justamente para no depender de esa confianza, y las estadísticas que la acompañan deberían cumplir la misma regla.
 
-### Qué busca la tesis
+### Qué propone
 
-Un mecanismo criptográfico para publicar estadísticas de una votación electrónica verificable sin comprometer el secreto del voto, de modo que las estadísticas sigan siendo útiles y se puedan verificar igual que el resultado. El contexto es UParticipa, un sistema de votación electrónica verificable.
+Un mecanismo criptográfico que decide qué estadísticas se pueden publicar sin abrir los conteos. Las reglas se fijan antes de la elección, la decisión se toma sobre datos cifrados y queda evidencia pública tanto si una estadística se publica como si se suprime. Así cualquiera puede comprobar la decisión, igual que el resultado.
+
+Lo validé con un prototipo en Python: en todos los casos evaluados, la decisión sobre datos cifrados coincidió con la que se tomaría viendo los conteos. El contexto es UParticipa, un sistema de votación electrónica verificable; el prototipo es independiente y no está integrado a ese sistema.
 
 Publicaré el texto después de la defensa.

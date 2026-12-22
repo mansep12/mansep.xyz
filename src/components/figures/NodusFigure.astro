@@ -1,0 +1,214 @@
+---
+/**
+ * Three businesses that owe each other in a circle, and what is left to pay
+ * once the circle is netted: the example of the project page. Played, each
+ * debt shows up, everyone signs, the debts go at once and two coins move.
+ */
+import type { Lang } from "../../i18n/locales";
+import { DEBTS, settle } from "./nodus-circle";
+import Plate from "./Plate.astro";
+
+interface Props {
+  lang: Lang;
+  number: number;
+}
+
+const { lang, number } = Astro.props;
+
+const total = DEBTS.reduce((sum, debt) => sum + debt, 0);
+const transfers = settle(DEBTS);
+const moved = transfers.reduce((sum, { amount }) => sum + amount, 0);
+const runningTotals = DEBTS.map((_, index) =>
+  DEBTS.slice(0, index + 1).reduce((sum, debt) => sum + debt, 0),
+);
+
+const text = {
+  es: {
+    title: "Tres deudas en círculo y lo que queda por pagar",
+    desc: `La panadería le debe ${DEBTS[0]} al molino, el molino le debe ${DEBTS[1]} al transportista y el transportista le debe ${DEBTS[2]} a la panadería. Cuando los tres firman, los ${total} se cancelan a la vez y solo se mueven ${moved}: la panadería y el transportista le pagan 10 cada uno al molino. Montos de ejemplo.`,
+    names: ["Panadería", "Molino", "Transportista"],
+    owes: "debe",
+    owed: "Se deben",
+    sign: ["Los tres", "firman"],
+    settled: [`Se cancelan ${total}`, `moviendo ${moved}`],
+    sample: "Montos de ejemplo",
+  },
+  en: {
+    title: "Three debts in a circle and what is left to pay",
+    desc: `The bakery owes the mill ${DEBTS[0]}, the mill owes the carrier ${DEBTS[1]} and the carrier owes the bakery ${DEBTS[2]}. When all three sign, the ${total} are cancelled at once and only ${moved} moves: the bakery and the carrier pay the mill 10 each. Sample amounts.`,
+    names: ["Bakery", "Mill", "Carrier"],
+    owes: "owes",
+    owed: "They owe",
+    sign: ["All three", "sign"],
+    settled: [`${total} cancelled`, `by moving ${moved}`],
+    sample: "Sample amounts",
+  },
+}[lang];
+
+/** Bakery on top, mill on the right, carrier on the left. */
+const nodes = [
+  { x: 200, y: 46, labelX: 236, labelY: 34, anchor: "start" },
+  { x: 318, y: 210, labelX: 318, labelY: 254, anchor: "middle" },
+  { x: 82, y: 210, labelX: 82, labelY: 254, anchor: "middle" },
+] as const;
+/** Each debt bends outward; its amount sits halfway. */
+const debts = [
+  { d: "M230 56Q312 86 321 177", x: 294, y: 101 },
+  { d: "M287 224Q200 266 114 224", x: 200, y: 245 },
+  { d: "M79 177Q88 86 169 56", x: 106, y: 101 },
+];
+const RADIUS = 27;
+const payments = transfers.map(({ from, to, amount }) => {
+  const a = nodes[from] ?? nodes[0];
+  const b = nodes[to] ?? nodes[0];
+  const length = Math.hypot(b.x - a.x, b.y - a.y);
+  const along = (distance: number) =>
+    [
+      Math.round(a.x + ((b.x - a.x) * distance) / length),
+      Math.round(a.y + ((b.y - a.y) * distance) / length),
+    ] as const;
+  const start = along(RADIUS + 2);
+  const coin = along(length - RADIUS - 13);
+  return { amount, start, coin, back: [start[0] - coin[0], start[1] - coin[1]] as const };
+});
+---
+
+<Plate lang={lang} id="fig-nodus" number={number} name="Nodus" height={292} title={text.title} desc={text.desc}>
+  <defs>
+    <marker id="fig-nodus-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L8 4L0 8Z" class="head"></path>
+    </marker>
+  </defs>
+
+  {
+    debts.map(({ d, x, y }, index) => (
+      <g class="debt">
+        <path d={d} marker-end="url(#fig-nodus-arrow)" />
+        <rect x={x - 37} y={y - 9} width="74" height="18" />
+        <text class="f-text" x={x} y={y + 3.5} text-anchor="middle">
+          {text.owes} {DEBTS[index]}
+        </text>
+      </g>
+    ))
+  }
+
+  {
+    payments.map(({ amount, start, coin, back }) => (
+      <g class="payment">
+        <path d={`M${start[0]} ${start[1]}L${coin[0]} ${coin[1]}`} />
+        <g class="coin" data-back={back.join(" ")}>
+          <circle cx={coin[0]} cy={coin[1]} r="11" />
+          <text x={coin[0]} y={coin[1] + 3.5} text-anchor="middle">{amount}</text>
+        </g>
+      </g>
+    ))
+  }
+
+  {
+    nodes.map(({ x, y, labelX, labelY, anchor }, index) => (
+      <g class="business">
+        <circle cx={x} cy={y} r={RADIUS} />
+        <g class="icon" transform={`translate(${x} ${y})`}>
+          {index === 0 && <path d="M-12 9V0C-18 -2 -16 -10 -8 -10H8C16 -10 18 -2 12 0V9ZM-5 -4L-2 1M2 -4L5 1" />}
+          {index === 1 && <path d="M-3 0L-6 13H6L3 0M0 -3L11 -13M0 -3L-11 -13M0 -3L11 7M0 -3L-11 7" />}
+          {index === 2 && <path d="M-16 -8H3V6H-16ZM3 -3H10L15 2V6H3ZM-12 9A3 3 0 1 0 -6 9A3 3 0 1 0 -12 9M6 9A3 3 0 1 0 12 9A3 3 0 1 0 6 9" />}
+        </g>
+        <text class="f-text" x={labelX} y={labelY} text-anchor={anchor}>{text.names[index]}</text>
+        <g class="signature f-pop">
+          <circle cx={x + 20} cy={y - 20} r="8" />
+          <path d={`M${x + 16} ${y - 20}L${x + 19} ${y - 17}L${x + 24} ${y - 23}`} />
+        </g>
+      </g>
+    ))
+  }
+
+  {
+    runningTotals.map((sum) => (
+      <text class="f-text owed f-later" x="200" y="140" text-anchor="middle">
+        {text.owed}
+        <tspan class="big" x="200" dy="22">{sum}</tspan>
+      </text>
+    ))
+  }
+  <text class="f-text sign f-later" x="200" y="146" text-anchor="middle">
+    {text.sign[0]}<tspan x="200" dy="13">{text.sign[1]}</tspan>
+  </text>
+  <text class="f-text settled" x="200" y="146" text-anchor="middle">
+    {text.settled[0]}<tspan x="200" dy="13">{text.settled[1]}</tspan>
+  </text>
+  <text class="f-text sample" x="200" y="286" text-anchor="middle">{text.sample}</text>
+</Plate>
+
+<script>
+  import "../../scripts/figures/nodus";
+</script>
+
+<style>
+  @layer components {
+    .head {
+      fill: var(--color-accent);
+    }
+
+    .debt {
+      opacity: 0.55;
+    }
+
+    .debt path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 1.6;
+    }
+
+    .debt rect {
+      fill: var(--color-bg);
+      stroke: var(--color-accent);
+      stroke-width: 0.8;
+    }
+
+    .payment path {
+      stroke: var(--color-accent);
+      stroke-width: 3;
+    }
+
+    .coin circle,
+    .signature circle {
+      fill: var(--fig-3);
+      stroke: var(--color-bg);
+      stroke-width: 1.5;
+    }
+
+    .coin text {
+      fill: var(--color-bg);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .business > circle {
+      fill: var(--fig-1);
+      stroke: var(--color-accent);
+      stroke-width: 1.2;
+    }
+
+    .icon path {
+      fill: var(--fig-0);
+      stroke: var(--color-accent);
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .signature path {
+      fill: none;
+      stroke: var(--color-bg);
+      stroke-width: 1.8;
+    }
+
+    .big {
+      font-size: 22px;
+    }
+
+    text.sample.f-text {
+      fill: var(--color-muted);
+    }
+  }
+</style>

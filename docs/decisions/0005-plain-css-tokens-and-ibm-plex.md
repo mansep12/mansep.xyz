@@ -6,6 +6,9 @@ decision-makers: Manuel Sepúlveda
 
 # Plain CSS with design tokens and IBM Plex, provisional "Ledger" palette
 
+> The typefaces and the palette were replaced by
+> [ADR 0011](0011-technical-manual-look.md). Plain CSS with tokens stays.
+
 ## Context and Problem Statement
 
 The site needs light and dark themes, readable type in Spanish and English,

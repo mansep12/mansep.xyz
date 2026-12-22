@@ -1,0 +1,25 @@
+---
+/** One isometric box: top, left and right faces in a tone (styled by Plate). */
+import { type Box, faces, type Projection, type Tone } from "./iso";
+
+interface Props {
+  at: Projection;
+  box: Box;
+  tone?: Tone;
+}
+
+const { at, box, tone = "paper" } = Astro.props;
+const { top, left, right } = faces(at, box);
+---
+
+<g class:list={["f-box", tone]}>
+  {
+    box.h ? (
+      <>
+        <path class="left" d={left} />
+        <path class="right" d={right} />
+      </>
+    ) : null
+  }
+  <path class="top" d={top}></path>
+</g>

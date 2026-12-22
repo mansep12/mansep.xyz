@@ -1,7 +1,7 @@
 ---
 title: Nodus
-summary: Multilateral debt netting for SMEs on Stellar, with atomic settlement and passkey-controlled accounts.
-outcome: "1st place, University Track, at Find Your Way Hackathon. On testnet, a cycle of 20 businesses settled in a single transaction."
+summary: Finds small businesses that owe each other money in a circle and cancels all those debts at once, moving only the difference.
+outcome: "1st place, University Track, at Find Your Way Hackathon. With an open demo on Stellar’s test network."
 order: 1
 year: "2026"
 status: done
@@ -76,9 +76,9 @@ It is a Bun monorepo. The contract (`contracts/nodus`) is the source of truth an
 
 ## Result
 
-**A cycle of 20 businesses settled on testnet in a single transaction.** It used 33% of the compute and 44% of the size the network allows per transaction.
+**A cycle of 20 businesses settled on testnet in a single transaction.** It used 33% of the compute and 44% of the size the network allowed per transaction (October 3, 2026). A script made the 20 signatures with test keys.
 
-- A circle of 3 was settled without moving money from the web app, with the fee paid by the relayer.
+- A circle of 3 example businesses was settled from the live app: 270 cancelled by moving 20, with the fee paid by the relayer.
 - It won Best University Project (1st place, University Track) at Find Your Way Hackathon.
 - The demo runs on testnet with example worlds of 11 real accounts each.
 - Contract, solver, indexer, signature and UI tests, plus end-to-end tests against testnet; CI runs lint, typecheck, unit tests and the build.
@@ -95,7 +95,7 @@ Nothing is audited; the assumptions to review are in `docs/seguridad.md`.
 ## How to verify this
 
 - **Code:** [github.com/mansep12/nodus](https://github.com/mansep12/nodus), MIT. Contract in `contracts/nodus/src/lib.rs`, signing checks in `apps/web/src/lib/actions.ts`, passkey verification in `packages/stellar/src/passkey.ts`.
-- **Testnet transactions:** the [20-business cycle](https://stellar.expert/explorer/testnet/tx/da968b3a8e5ec4a1008d67e5f6ef1bc9df330bf922fbb0e58862245558039b63) and the [3-business circle with no money moved](https://stellar.expert/explorer/testnet/tx/a2f068a9bf2dbdf736ddabf5860edcce487f0bf3230af49e246881f819558fdd). Testnet is reset from time to time; `bun run e2e:settle 20` repeats the 20-business measurement.
+- **Testnet transactions:** the [20-business cycle](https://stellar.expert/explorer/testnet/tx/da968b3a8e5ec4a1008d67e5f6ef1bc9df330bf922fbb0e58862245558039b63) and the [3-business circle from the live app](https://stellar.expert/explorer/testnet/tx/1ee32827c52b566dc9e504f19637c537fa8ac7367f39305e621ad5925b9b59ba). Testnet is reset from time to time; `bun run e2e:settle 20` repeats the 20-business measurement.
 - **Demo:** [nodus-stellar.vercel.app](https://nodus-stellar.vercel.app), on testnet with a test asset, not real USDC.
 - **Run it:** with Bun, Rust (`wasm32v1-none` target) and the Stellar CLI: `bun install`, `bun run contract:build`, `bun run contract:test`, `bun run test`. With the relayer key in `packages/e2e/.env`, `bun run deploy:testnet` deploys token, contract and policy.
 - **Video:** the [pitch on YouTube](https://www.youtube.com/watch?v=HY0Obkx1N60), in Spanish. In its demo the businesses are scripted test accounts and the browser's virtual authenticator answers the passkey prompts; the transactions are real.

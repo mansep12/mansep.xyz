@@ -16,13 +16,18 @@ const project = {
 };
 
 describe("projectSchema", () => {
+  it("accepts a private project that says why it has no links", () => {
+    const hidden = { ...project, links: {}, privateNote: "The code is private." };
+    expect(projectSchema.safeParse(hidden).success).toBe(true);
+  });
+
   it("accepts a project with a repo or a demo and defaults featured to false", () => {
     expect(projectSchema.parse(project).featured).toBe(false);
     const demoOnly = { ...project, links: { demo: "https://nodus.example.com" } };
     expect(projectSchema.safeParse(demoOnly).success).toBe(true);
   });
 
-  it("rejects a project without repo and demo", () => {
+  it("rejects a project without repo, demo or a note", () => {
     const result = projectSchema.safeParse({
       ...project,
       links: { video: "https://example.com/v" },
@@ -83,7 +88,7 @@ describe("pageSchema", () => {
 
 describe("entry ids", () => {
   it("parses <lang>/<slug>", () => {
-    expect(parseEntryId("en/pulso-fiscal")).toEqual({ lang: "en", slug: "pulso-fiscal" });
+    expect(parseEntryId("en/pulso-urbano")).toEqual({ lang: "en", slug: "pulso-urbano" });
     expect(entryId("es", "nodus")).toBe("es/nodus");
   });
 

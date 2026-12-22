@@ -1,7 +1,8 @@
 ---
 /**
  * A full CV rendered from a resume object (src/data/resume.schema.ts), on
- * screen as a sheet and in print as A4, black on white. It only reads its
+ * screen as a manual page (section names in the margin) and in print as A4,
+ * black on white. The `figure` slot goes under the header. It only reads its
  * props, so a tailored resume (a subset of highlights, a rewritten summary)
  * renders with the same markup. Links show their URL as text so they still
  * work on paper. Never renders a phone number: the schema has none.
@@ -15,7 +16,6 @@ import type { Resume } from "../../data/resume.schema";
 import { type Lang, localeInfo } from "../../i18n/locales";
 import { useTranslations } from "../../i18n/ui";
 import { formatDate, formatDateRange } from "../../lib/dates";
-import { joinLowercase } from "../../lib/text";
 import { displayUrl } from "../../lib/urls";
 import EmailLink from "../EmailLink.astro";
 
@@ -42,18 +42,12 @@ const {
 const t = useTranslations(lang);
 const { basics } = resume;
 const sourceLabel = lang === "es" ? "Fuente:" : "Source:";
-
-const country = basics.location?.countryCode
-  ? new Intl.DisplayNames([lang], { type: "region" }).of(basics.location.countryCode)
-  : undefined;
-const place = [basics.location?.city, country].filter(Boolean).join(", ");
-const interests = resume.interests.map((interest) => interest.name);
 ---
 
 <article class="cv" lang={localeInfo[lang].tag}>
   <header class="cv-header">
-    <h1>{basics.name}</h1>
-    <p class="label" lang="en">{basics.label}</p>
+    <h1 class="pixel-title">{basics.name}</h1>
+    <p class="role" lang="en">{basics.label}</p>
     <ul role="list" class="contact">
       <li><EmailLink email={basics.email} /></li>
       {
@@ -70,9 +64,11 @@ const interests = resume.interests.map((interest) => interest.name);
           </li>
         ))
       }
-      {place && <li>{place}</li>}
     </ul>
+    <div class="halftone"></div>
   </header>
+
+  <slot name="figure" />
 
   {
     basics.summary && (
@@ -95,6 +91,7 @@ const interests = resume.interests.map((interest) => interest.name);
                     <h3>
                       {job.position}, {job.url ? <a href={job.url}>{job.name}</a> : job.name}
                     </h3>
+                    <span class="leader" aria-hidden="true" />
                     <p class="dates">{formatDateRange(job.startDate, job.endDate, lang)}</p>
                   </div>
                   {job.summary && <p class="summary">{job.summary}</p>}
@@ -134,6 +131,7 @@ const interests = resume.interests.map((interest) => interest.name);
                         </>
                       )}
                     </h3>
+                    <span class="leader" aria-hidden="true" />
                     <p class="dates">
                       {formatDateRange(project.startDate, project.endDate, lang)}
                     </p>
@@ -175,6 +173,7 @@ const interests = resume.interests.map((interest) => interest.name);
               <h3>
                 {item.studyType ?? item.area}, {item.institution}
               </h3>
+              <span class="leader" aria-hidden="true" />
               <p class="dates">{formatDateRange(item.startDate, item.endDate, lang)}</p>
             </div>
             {item.summary && <p class="summary">{item.summary}</p>}
@@ -253,15 +252,6 @@ const interests = resume.interests.map((interest) => interest.name);
   }
 
   {
-    interests.length > 0 && (
-      <section>
-        <h2>{t("cv.interests")}</h2>
-        <p class="capitalize">{joinLowercase(interests, lang)}</p>
-      </section>
-    )
-  }
-
-  {
     footnote && (
       <footer class="footnote">
         <p>{footnote}</p>
@@ -274,28 +264,22 @@ const interests = resume.interests.map((interest) => interest.name);
   @layer components {
     .cv {
       display: grid;
-      gap: var(--space-m);
-      max-inline-size: 52rem;
-      padding: var(--space-m) var(--space-s);
-      background-color: var(--color-surface);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius);
-      font-size: var(--step--1);
-      line-height: var(--leading-snug);
+      gap: var(--space-xl);
+      font-size: var(--step-0);
+      line-height: 1.5;
     }
 
     .cv-header {
       display: grid;
-      gap: var(--space-3xs);
+      gap: var(--space-2xs);
     }
 
     h1 {
-      font-size: var(--step-3);
+      font-size: clamp(1.75rem, 8.9vw, 4rem);
     }
 
-    .label {
-      font-family: var(--font-mono);
-      color: var(--color-muted);
+    .halftone {
+      margin-block-start: var(--space-s);
     }
 
     .contact,
@@ -308,46 +292,53 @@ const interests = resume.interests.map((interest) => interest.name);
 
     section {
       display: grid;
-      gap: var(--space-xs);
+      gap: var(--space-m);
     }
 
     h2 {
-      padding-block-end: var(--space-3xs);
-      border-block-end: var(--border-width) solid var(--color-border);
+      color: var(--color-accent);
       font-family: var(--font-mono);
       font-size: var(--step--1);
-      font-weight: var(--font-weight-medium);
-      letter-spacing: 0.06em;
+      font-weight: var(--font-weight-regular);
       text-transform: uppercase;
-      color: var(--color-muted);
     }
 
     .item {
       display: grid;
-      gap: var(--space-3xs);
+      gap: var(--space-2xs);
+    }
+
+    .item > p,
+    section > p,
+    .highlights {
+      max-inline-size: 44rem;
     }
 
     .item-head {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: baseline;
-      column-gap: var(--space-s);
+      column-gap: var(--space-2xs);
+    }
+
+    .item-head .leader {
+      display: none;
     }
 
     h3 {
-      font-size: var(--step-0);
+      font-size: var(--step-1);
     }
 
     .url {
       font-family: var(--font-mono);
-      font-size: 0.8em;
+      font-size: 0.7em;
       font-weight: var(--font-weight-regular);
     }
 
     .dates {
       font-family: var(--font-mono);
-      font-size: 0.9em;
+      font-size: var(--label);
+      text-transform: uppercase;
       color: var(--color-muted);
       white-space: nowrap;
     }
@@ -359,13 +350,18 @@ const interests = resume.interests.map((interest) => interest.name);
 
     .keywords {
       font-family: var(--font-mono);
-      font-size: 0.9em;
+      font-size: var(--label);
     }
 
     .highlights {
       display: grid;
       gap: var(--space-3xs);
       padding-inline-start: 1.1em;
+      list-style: square;
+    }
+
+    .highlights li::marker {
+      color: var(--color-accent);
     }
 
     .skills {
@@ -385,10 +381,6 @@ const interests = resume.interests.map((interest) => interest.name);
       margin: 0;
     }
 
-    .capitalize::first-letter {
-      text-transform: uppercase;
-    }
-
     .source-id {
       margin-inline-start: 0.5em;
       font-family: var(--font-mono);
@@ -405,13 +397,50 @@ const interests = resume.interests.map((interest) => interest.name);
     }
 
     @media (min-width: 40rem) {
-      .cv {
-        padding: var(--space-l);
+      .item-head {
+        flex-wrap: nowrap;
+      }
+
+      .item-head .leader {
+        display: block;
       }
 
       .skills div {
         grid-template-columns: 14rem minmax(0, 1fr);
         column-gap: var(--space-s);
+      }
+    }
+
+    /* Section names in the margin, everything else in the text column. */
+    @media screen and (min-width: 60rem) {
+      section {
+        grid-template-columns: 12rem minmax(0, 1fr);
+        column-gap: 3rem;
+      }
+
+      section > :global(*) {
+        grid-column: 2;
+      }
+
+      section > h2 {
+        grid-column: 1;
+        grid-row: 1;
+        padding-block-start: 0.35em;
+      }
+
+      .cv-header {
+        grid-template-columns: auto minmax(0, 24rem);
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .role {
+        text-align: end;
+      }
+
+      .contact,
+      .halftone {
+        grid-column: 1 / -1;
       }
     }
 
@@ -421,10 +450,6 @@ const interests = resume.interests.map((interest) => interest.name);
       }
 
       .cv {
-        max-inline-size: none;
-        padding: 0;
-        border: 0;
-        background: none;
         font-size: 9.5pt;
         line-height: 1.35;
       }
@@ -435,7 +460,24 @@ const interests = resume.interests.map((interest) => interest.name);
 
       h2 {
         break-after: avoid;
+        padding-block-end: 1.5pt;
+        border-block-end: 0.5pt solid var(--color-border);
         font-size: 8.5pt;
+      }
+
+      .halftone {
+        display: none;
+      }
+
+      .item > p,
+      section > p,
+      .highlights {
+        max-inline-size: none;
+      }
+
+      .dates,
+      .keywords {
+        font-size: 7.5pt;
       }
 
       h3 {
@@ -451,7 +493,7 @@ const interests = resume.interests.map((interest) => interest.name);
         display: block;
       }
 
-      .cv > * + * {
+      .cv > :global(* + *) {
         margin-block-start: 10pt;
       }
 

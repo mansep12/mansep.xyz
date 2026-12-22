@@ -1,8 +1,8 @@
 ---
 title: Pulso Urbano
-summary: Urban simulator for Santiago that shows mobility scenarios and estimates their impact on CO2 and PM2.5, built on real open data with a noise map per commune.
-outcome: "Working prototype in 54 hours, team of 4: a Santiago map with communes, trips between communes and noise, plus an impact comparator by transport mode."
-order: 3
+summary: A map of Santiago that estimates how much pollution a change in how people move adds or removes, using open data.
+outcome: "Prototype built in 54 hours, in a team of 4, at Indies Hack 2026."
+order: 6
 year: "2026"
 status: done
 role: The interactive map and its layers (metro, RED buses, cycle lanes, communes and noise), the GTFS data script and a CO2 simulation
@@ -24,7 +24,7 @@ stack:
 links:
   repo: https://github.com/fjararibet/pulsourbano
 license: MIT (stated in the README)
-featured: true
+featured: false
 ---
 
 Pulso Urbano is an urban simulation tool for Santiago: an interactive map where planners, decision makers and citizens can see how the city moves and estimate the environmental impact of a transport change before it happens.

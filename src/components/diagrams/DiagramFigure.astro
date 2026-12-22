@@ -29,6 +29,7 @@ const arrowheads = [
 ---
 
 <figure class="diagram">
+  <div class="plate">
   <svg
     class="d-svg"
     viewBox={`0 0 ${width} ${height}`}
@@ -59,6 +60,7 @@ const arrowheads = [
     </defs>
     <slot />
   </svg>
+  </div>
   <figcaption>
     {caption}
     {
@@ -79,12 +81,20 @@ const arrowheads = [
       gap: var(--space-xs);
     }
 
+    .plate {
+      display: grid;
+      padding: var(--space-s) var(--space-2xs);
+      background-image: radial-gradient(circle, var(--fig-dot) 0.6px, transparent 0.9px);
+      background-size: 7px 7px;
+    }
+
     .d-svg {
       inline-size: 100%;
+      justify-self: center;
       max-inline-size: 28rem;
       block-size: auto;
-      color: var(--color-text);
-      font-family: var(--font-sans);
+      color: var(--color-accent);
+      font-family: var(--font-text);
     }
 
     .diagram :global(.d-box) {
@@ -98,20 +108,21 @@ const arrowheads = [
     }
 
     .diagram :global(.d-node.accent .d-box) {
-      stroke: var(--color-accent);
-      stroke-width: 2.5;
+      fill: var(--fig-1);
+      stroke-width: 2;
     }
 
     .diagram :global(.d-title) {
-      fill: currentColor;
-      font-size: 14px;
+      fill: var(--color-text);
+      font-size: 15px;
       font-weight: var(--font-weight-bold);
     }
 
     .diagram :global(.d-line),
     .diagram :global(.d-label) {
       fill: var(--color-muted);
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
     }
 
     .diagram :global(.d-arrow) {
@@ -163,7 +174,6 @@ const arrowheads = [
       inline-size: 1.5em;
       block-size: 0.9em;
       border: 2.5px solid var(--color-accent);
-      border-radius: 2px;
     }
   }
 </style>

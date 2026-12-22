@@ -1,13 +1,11 @@
 ---
 /**
- * Projects index for one locale: every project as a detailed ledger row,
- * then the work in progress that has no public repo yet.
+ * Projects index for one locale: every project as a detailed ledger row.
  */
 import type { Lang } from "../../i18n/locales";
 import { useTranslations } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getProjects } from "../../lib/content";
-import InProgressNote from "../ledger/InProgressNote.astro";
 import ProjectLedger from "../ledger/ProjectLedger.astro";
 
 interface Props {
@@ -31,7 +29,6 @@ const projects = await getProjects(lang);
       <p class="lede">{t("projects.intro")}</p>
     </header>
     <ProjectLedger lang={lang} projects={projects} detailed headingLevel={2} />
-    <InProgressNote lang={lang} />
   </div>
 </BaseLayout>
 

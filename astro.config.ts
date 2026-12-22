@@ -72,25 +72,25 @@ export default defineConfig({
     // would need its own hash in the Content-Security-Policy.
     inlineStylesheets: "never",
   },
-  // Self-hosted IBM Plex: downloaded from Fontsource at build time and served
-  // from /_astro/fonts/. Only latin and latin-ext (Spanish diacritics).
+  // Self-hosted STIX Two Text (running text) and Departure Mono (labels and
+  // data): downloaded from Fontsource at build time, served from /_astro/fonts/.
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "IBM Plex Sans",
-      cssVariable: "--font-plex-sans",
-      weights: ["100 700"],
+      name: "STIX Two Text",
+      cssVariable: "--font-stix",
+      weights: ["400 700"],
       styles: ["normal", "italic"],
       subsets: ["latin", "latin-ext"],
-      fallbacks: ["sans-serif"],
+      fallbacks: ["serif"],
     },
     {
       provider: fontProviders.fontsource(),
-      name: "IBM Plex Mono",
-      cssVariable: "--font-plex-mono",
-      weights: [400, 500],
+      name: "Departure Mono",
+      cssVariable: "--font-departure",
+      weights: [400],
       styles: ["normal"],
-      subsets: ["latin", "latin-ext"],
+      subsets: ["latin"],
       fallbacks: ["monospace"],
     },
   ],

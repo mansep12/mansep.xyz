@@ -1,3 +1,8 @@
 # The about page was folded into the home page (bio) and /cv (work history).
 /sobre-mi / 301
 /en/about /en/ 301
+# Projects taken off the site.
+/proyectos/pulso-fiscal /proyectos 301
+/en/projects/pulso-fiscal /en/projects 301
+/proyectos/password-manager /proyectos 301
+/en/projects/password-manager /en/projects 301

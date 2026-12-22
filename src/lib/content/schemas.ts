@@ -58,18 +58,24 @@ export const projectSchema = z
     links: z.object({
       repo: z.url().optional(),
       demo: z.url().optional(),
+      /** Published package. */
+      npm: z.url().optional(),
       video: z.url().optional(),
       youtubeId: z
         .string()
         .regex(/^[\w-]{11}$/, "Use the 11-character YouTube video id")
         .optional(),
     }),
+    /** Why there is no public link. Shown in place of the links. */
+    privateNote: line.optional(),
+    /** Text for the screenshot at src/assets/projects/<slug>-screen.*. */
+    image: z.object({ alt: line, caption: line }).optional(),
     license: line.optional(),
     featured: z.boolean().default(false),
   })
-  // A project is only listed if a reader can verify it.
-  .refine((project) => Boolean(project.links.repo ?? project.links.demo), {
-    message: "A project needs links.repo or links.demo",
+  // A project links to something a reader can open, or says why it cannot.
+  .refine((project) => Boolean(project.links.repo ?? project.links.demo ?? project.privateNote), {
+    message: "A project needs links.repo, links.demo or a privateNote",
     path: ["links"],
   });
 

@@ -23,6 +23,7 @@ const leadParts = [teamLabel, ...(event?.hours ? [s.hours(event.hours)] : [])];
 const linkItems = [
   links.repo && { label: s.repo, href: links.repo },
   links.demo && { label: s.demo, href: links.demo },
+  links.npm && { label: "npm", href: links.npm },
   links.video && { label: s.video, href: links.video },
 ].filter((item): item is { label: string; href: string } => Boolean(item));
 ---
@@ -67,15 +68,18 @@ const linkItems = [
     <div>
       <dt>{s.links}</dt>
       <dd>
-        <ul role="list" class="links">
-          {
-            linkItems.map((item) => (
-              <li>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))
-          }
-        </ul>
+        {
+          linkItems.length > 0 && (
+            <ul role="list" class="links">
+              {linkItems.map((item) => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {data.privateNote}
       </dd>
     </div>
   </dl>
@@ -129,7 +133,7 @@ const linkItems = [
 
     @media (min-width: 40rem) {
       dl > div {
-        grid-template-columns: 8rem 1fr;
+        grid-template-columns: 5.5rem minmax(0, 1fr);
         gap: var(--space-xs);
       }
     }

@@ -1,0 +1,246 @@
+---
+/**
+ * The problem behind the thesis (src/content/research/<lang>/msc-thesis.md),
+ * told as a vote: ballots go into the box encrypted, the count is published by
+ * faculty, and in a faculty of three where everyone voted yes the count gives
+ * away each vote.
+ */
+import type { Lang } from "../../i18n/locales";
+import Callout from "./Callout.astro";
+import IsoBox from "./IsoBox.astro";
+import { line, projection } from "./iso";
+import Plate from "./Plate.astro";
+
+interface Props {
+  lang: Lang;
+  number: number;
+}
+
+const { lang, number } = Astro.props;
+
+const text = {
+  es: {
+    name: "Una votación",
+    title: "Cómo una estadística puede revelar votos",
+    desc: "Las papeletas, marcadas sí o no, entran cifradas a una urna. Después se publican los votos por facultad: en la primera, 12 sí y 8 no; en la segunda, 5 sí y 7 no; en la tercera votaron solo tres personas y las tres marcaron sí. Con ese resultado se sabe qué votó cada una de las tres. Datos de ejemplo.",
+    options: ["Sí", "No"],
+    box: "Votos",
+    ballot: ["Papeleta", "marcada"],
+    cipher: ["Entra", "cifrada"],
+    results: "Resultado por facultad",
+    faculty: "Facultad",
+    leak: "3 de 3 votaron sí: se sabe quién votó qué",
+  },
+  en: {
+    name: "A vote",
+    title: "How a statistic can reveal votes",
+    desc: "Ballots marked yes or no go into a ballot box encrypted. Then the votes are published by faculty: in the first one, 12 yes and 8 no; in the second, 5 yes and 7 no; in the third only three people voted and all three marked yes. That result tells how each of the three voted. Sample data.",
+    options: ["Yes", "No"],
+    box: "Votes",
+    ballot: ["Marked", "ballot"],
+    cipher: ["Goes in", "encrypted"],
+    results: "Results by faculty",
+    faculty: "Faculty",
+    leak: "3 of 3 voted yes: everyone’s vote is known",
+  },
+}[lang];
+
+/** Sample votes, yes and no, per faculty. The last one is the small group. */
+const faculties = [
+  [12, 8],
+  [5, 7],
+  [3, 0],
+] as const;
+const SMALL = faculties.length - 1;
+
+/** Ballots that go into the box while the figure plays: yes or no. */
+const ballots = [true, false, true, true];
+
+const at = projection(200, 172, 32);
+const BOX = { w: 4, d: 3, h: 88 };
+const slot = [at(0.95, 1.5, BOX.h), at(3.05, 1.5, BOX.h)] as const;
+/** Draws flat things on a plane that runs along x, with y still pointing down. */
+const plane = ([x, y]: readonly [number, number], scale: number) =>
+  `matrix(${0.866 * scale} ${0.5 * scale} 0 ${scale} ${x} ${y})`;
+const ballotPlane = plane(at(1.17, 1.5, BOX.h), 1.2);
+const facePlane = plane(at(0, BOX.d, BOX.h), 1.25);
+
+const VOTE = 8;
+const BARS = 104;
+const rowY = (index: number) => 332 + index * 29;
+const people = [96, 200, 304];
+const PEOPLE_Y = 440;
+---
+
+<Plate lang={lang} id="fig-thesis" number={number} name={text.name} height={532} title={text.title} desc={text.desc}>
+  <defs>
+    <pattern id="fig-thesis-hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" class="hatch-paper"></rect>
+      <path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" class="hatch"></path>
+    </pattern>
+    <clipPath id="fig-thesis-slot">
+      <rect x="-20" y="-200" width="100" height="200"></rect>
+    </clipPath>
+  </defs>
+
+  <IsoBox at={at} box={{ x: 0, y: 0, ...BOX }} tone="pale" />
+  <path class="slot" d={line(...slot)}></path>
+  <text class="box-name" transform={facePlane} x="52" y="42" text-anchor="middle">{text.box}</text>
+
+  <g transform={ballotPlane}>
+    <g clip-path="url(#fig-thesis-slot)">
+      {
+        ballots.map((yes, index) => (
+          <g class:list={["ballot", { "f-later": index > 0 }]} transform={index === 0 ? "translate(0 -10)" : undefined}>
+            <g class="paper">
+              <rect class="sheet-of-paper" x="0" y="-52" width="44" height="52" />
+              {text.options.map((option, row) => (
+                <>
+                  <rect class="check" x="6" y={-43 + row * 20} width="12" height="12" />
+                  <text x="23" y={-33 + row * 20}>{option}</text>
+                </>
+              ))}
+              <path class="mark" d={`M7 ${yes ? -37 : -17}l4 5l8 -12`} />
+              <rect class="cipher f-later" x="0" y="-52" width="44" height="52" />
+            </g>
+          </g>
+        ))
+      }
+    </g>
+  </g>
+  <Callout x={312} y={44} lines={text.ballot} to={[[308, 46], [276, 46], [232, 88]]} />
+  <Callout x={0} y={92} lines={text.cipher} to={[[74, 94], [128, 94], [slot[0][0] - 3, slot[0][1] - 2]]} />
+
+  <text class="f-text" x="0" y="310">{text.results}</text>
+  <path class="f-guide" d="M196 307H400"></path>
+  {
+    faculties.map(([yes, no], index) => (
+      <g class="faculty">
+        <text class="f-text" x="0" y={rowY(index) + 10}>{text.faculty} {index + 1}</text>
+        <g class="f-bar bars">
+          <rect class="yes" x={BARS} y={rowY(index)} width={yes * VOTE} height="13" />
+          {no > 0 && <rect class="no" x={BARS + yes * VOTE} y={rowY(index)} width={no * VOTE} height="13" />}
+        </g>
+        <text class="f-text" x={BARS + (yes + no) * VOTE + 8} y={rowY(index) + 10}>
+          {yes} {text.options[0]} · {no} {text.options[1]}
+        </text>
+      </g>
+    ))
+  }
+
+  <g class="leak">
+    <rect class="frame" x="-6" y={rowY(SMALL) - 6} width="250" height="25"></rect>
+    <rect class="risk-bar" x={BARS} y={rowY(SMALL)} width={faculties[SMALL][0] * VOTE} height="13"></rect>
+    <path class="f-guide risk" d={`M200 ${rowY(SMALL) + 19}V${PEOPLE_Y - 12}M${people[0]} ${PEOPLE_Y - 6}V${PEOPLE_Y - 12}H${people[2]}V${PEOPLE_Y - 6}`}></path>
+  </g>
+  {
+    people.map((x) => (
+      <g class="person">
+        <circle cx={x - 18} cy={PEOPLE_Y + 9} r="8" />
+        <path d={`M${x - 33} ${PEOPLE_Y + 45}V${PEOPLE_Y + 34}Q${x - 33} ${PEOPLE_Y + 21} ${x - 18} ${PEOPLE_Y + 21}Q${x - 3} ${PEOPLE_Y + 21} ${x - 3} ${PEOPLE_Y + 34}V${PEOPLE_Y + 45}Z`} />
+        <rect x={x + 3} y={PEOPLE_Y + 7} width="32" height="38" />
+        <g class="vote f-pop">
+          <path class="mark" d={`M${x + 11} ${PEOPLE_Y + 20}l5 6l10 -14`} />
+          <text class="f-text risk" x={x + 19} y={PEOPLE_Y + 40} text-anchor="middle">{text.options[0]}</text>
+        </g>
+        <rect class="cipher f-later" x={x + 3} y={PEOPLE_Y + 7} width="32" height="38" />
+      </g>
+    ))
+  }
+  <text class="f-text risk conclusion" x="200" y="516" text-anchor="middle">{text.leak}</text>
+</Plate>
+
+<script>
+  import "../../scripts/figures/thesis";
+</script>
+
+<style>
+  @layer components {
+    .hatch {
+      stroke: var(--color-accent);
+      stroke-width: 1;
+    }
+
+    .hatch-paper {
+      fill: var(--fig-1);
+    }
+
+    .slot {
+      stroke: var(--color-accent);
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+
+    .box-name {
+      fill: var(--color-accent);
+      font-family: var(--font-mono);
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+
+    .sheet-of-paper,
+    .check {
+      fill: var(--fig-0);
+      stroke: var(--color-accent);
+      stroke-width: 1;
+    }
+
+    .paper text {
+      fill: var(--color-accent);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .mark {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.6;
+    }
+
+    .cipher {
+      fill: url("#fig-thesis-hatch");
+      stroke: var(--color-accent);
+      stroke-width: 1;
+    }
+
+    .bars rect {
+      stroke: var(--color-accent);
+      stroke-width: 0.9;
+    }
+
+    .yes {
+      fill: var(--fig-3);
+    }
+
+    .no {
+      fill: var(--fig-1);
+    }
+
+    .frame {
+      fill: none;
+      stroke: var(--color-highlight);
+      stroke-width: 1;
+    }
+
+    .risk-bar {
+      fill: var(--color-highlight);
+      stroke: var(--color-highlight);
+      stroke-width: 0.9;
+    }
+
+    .person > :is(circle, path, rect:not(.cipher)) {
+      fill: var(--fig-risk);
+      stroke: var(--color-highlight);
+      stroke-width: 1.1;
+    }
+
+    .person > rect:not(.cipher) {
+      fill: var(--fig-0);
+    }
+
+    .vote .mark {
+      stroke: var(--color-highlight);
+    }
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+/**
+ * Featured projects on the home page: a figure that shows the idea of each
+ * one, then its title, what it is and its result. A project without a figure
+ * (src/components/figures) shows as text only.
+ */
+import { projectStatusLabels } from "../../i18n/labels";
+import type { Lang } from "../../i18n/locales";
+import { localizedPath } from "../../i18n/routes";
+import { useTranslations } from "../../i18n/ui";
+import { entrySlug, type ProjectEntry } from "../../lib/content";
+import { figureFor } from "../figures";
+
+interface Props {
+  lang: Lang;
+  projects: readonly ProjectEntry[];
+  /** Number of the first figure on the page. */
+  firstNumber: number;
+}
+
+const { lang, projects, firstNumber } = Astro.props;
+const t = useTranslations(lang);
+let next = firstNumber;
+const items = projects.map((project) => {
+  const slug = entrySlug(project);
+  const Figure = figureFor(slug);
+  return { project, slug, Figure, number: Figure ? next++ : 0 };
+});
+---
+
+<ul role="list" class="plates">
+  {
+    items.map(({ project, slug, Figure, number }) => (
+      <li>
+        {Figure && <Figure lang={lang} number={number} />}
+        <div class="head">
+          <h3>
+            <a href={localizedPath("project", lang, { slug })}>{project.data.title}</a>
+          </h3>
+          <span class="leader" aria-hidden="true" />
+          <p class="label">
+            <span class="visually-hidden">{t("projects.year")}: </span>
+            {project.data.year}
+            <span aria-hidden="true"> · </span>
+            <span class="visually-hidden">{t("projects.status")}: </span>
+            {t(projectStatusLabels[project.data.status])}
+          </p>
+        </div>
+        <p>{project.data.summary}</p>
+        <p class="outcome">{project.data.outcome}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  @layer components {
+    .plates {
+      display: grid;
+      gap: var(--space-xl) 4rem;
+    }
+
+    li {
+      display: grid;
+      align-content: start;
+      gap: var(--space-2xs);
+      min-inline-size: 0;
+    }
+
+    .head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2xs);
+      margin-block-start: var(--space-2xs);
+    }
+
+    h3 {
+      font-size: var(--step-1);
+    }
+
+    .label,
+    .outcome {
+      color: var(--color-muted);
+    }
+
+    .outcome {
+      font-size: var(--step--1);
+    }
+
+    @media (min-width: 56rem) {
+      .plates {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+</style>

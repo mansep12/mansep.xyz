@@ -55,9 +55,9 @@ describe("alternates", () => {
   });
 
   it("passes params through", () => {
-    expect(alternates("project", { slug: "pulso-fiscal" })).toEqual({
-      es: "https://mansep.xyz/proyectos/pulso-fiscal",
-      en: "https://mansep.xyz/en/projects/pulso-fiscal",
+    expect(alternates("project", { slug: "pulso-urbano" })).toEqual({
+      es: "https://mansep.xyz/proyectos/pulso-urbano",
+      en: "https://mansep.xyz/en/projects/pulso-urbano",
     });
   });
 });

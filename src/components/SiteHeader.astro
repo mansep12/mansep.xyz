@@ -1,6 +1,6 @@
 ---
 /**
- * One-line header: name (home link), main navigation, language switch and
+ * One-line header: domain (home link), main navigation, language switch and
  * theme toggle. Below 48rem the navigation wraps to its own row.
  */
 import { site } from "../data/site";
@@ -45,7 +45,7 @@ function current(item: NavItem): "page" | "true" | undefined {
     <a
       class="site-name"
       href={localizedPath("home", lang)}
-      aria-current={route.routeKey === "home" ? "page" : undefined}>{site.name}</a
+      aria-current={route.routeKey === "home" ? "page" : undefined}>{new URL(site.url).host}</a
     >
     <nav class="site-nav" aria-label={t("nav.label")}>
       <ul role="list">
@@ -70,7 +70,9 @@ function current(item: NavItem): "page" | "true" | undefined {
 <style>
   @layer components {
     .site-header {
-      border-block-end: var(--border-width) solid var(--color-border);
+      font-family: var(--font-mono);
+      font-size: var(--label);
+      text-transform: uppercase;
     }
 
     .inner {
@@ -79,13 +81,12 @@ function current(item: NavItem): "page" | "true" | undefined {
       align-items: center;
       column-gap: var(--space-m);
       row-gap: var(--space-2xs);
-      padding-block: var(--space-xs);
+      padding-block: var(--space-s);
     }
 
     .site-name {
       margin-inline-end: auto;
-      color: var(--color-text);
-      font-weight: var(--font-weight-bold);
+      color: var(--color-accent);
       text-decoration-line: none;
     }
 

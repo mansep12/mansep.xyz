@@ -1,8 +1,8 @@
 ---
 title: Pulso Urbano
-summary: Simulador urbano para Santiago que muestra escenarios de movilidad y estima su impacto en CO2 y PM2.5, con datos abiertos reales y un mapa de ruido por comuna.
-outcome: "Prototipo funcional en 54 horas, en equipo de 4: mapa de Santiago con comunas, viajes entre comunas y ruido, y un comparador de impacto por modo de transporte."
-order: 3
+summary: Mapa de Santiago que estima cuánta contaminación suma o resta un cambio en cómo se mueve la gente, con datos abiertos.
+outcome: "Prototipo hecho en 54 horas, en equipo de 4, en Indies Hack 2026."
+order: 6
 year: "2026"
 status: done
 role: Mapa interactivo y sus capas (metro, buses RED, ciclovías, comunas y ruido), script de datos GTFS y una simulación de CO2
@@ -24,7 +24,7 @@ stack:
 links:
   repo: https://github.com/fjararibet/pulsourbano
 license: MIT (declarada en el README)
-featured: true
+featured: false
 ---
 
 Pulso Urbano es una herramienta de simulación urbana para Santiago: un mapa interactivo donde planificadores, tomadores de decisiones y cualquier persona pueden ver cómo se mueve la ciudad y estimar el impacto ambiental de un cambio en el transporte antes de que ocurra.

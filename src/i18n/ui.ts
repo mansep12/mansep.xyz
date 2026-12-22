@@ -22,8 +22,6 @@ const es = {
   "theme.aria.dark": "Tema: oscuro. Cambiar a sistema",
   "footer.contact": "Contacto",
   "footer.email": "Correo",
-  "footer.location": "Ubicación",
-  "footer.timeZone": "Zona horaria",
   "footer.siteLinks": "Sobre este sitio",
   "footer.colophon": "Colofón",
   "footer.privacy": "Privacidad",
@@ -32,24 +30,28 @@ const es = {
   "home.projects": "Proyectos",
   "home.allProjects": "Todos los proyectos",
   "home.research": "Investigación",
+  "home.researchText":
+    "Si tres personas de una facultad votaron lo mismo, publicar la estadística de esa facultad revela sus votos. Mi tesis busca cómo publicar estadísticas útiles y verificables sin romper ese secreto. La figura usa datos de ejemplo.",
   "home.researchLink": "Más sobre la investigación",
+  "home.ciberlac": "CiberLAC, en Brasil",
+  "home.ciberlacText":
+    "En agosto de 2026 fui uno de los tres estudiantes seleccionados para representar a la Universidad de Chile en la Escuela de Ciberseguridad CiberLAC, en Florianópolis. La organizan el Banco Interamericano de Desarrollo y la Red CiberLAC.",
+  "home.ciberlacText2":
+    "Fueron diez días y 65 horas de cursos con estudiantes e investigadores de toda Latinoamérica. Los temas que más me llevé fueron criptografía poscuántica y blockchain, los más cercanos a mi tesis.",
   "home.contact": "Contacto",
   "home.updated": "Actualizado:",
   "contact.email": "Correo",
-  "contact.location": "Ubicación",
   "contact.availability":
     "Busco trabajo como backend, full-stack o security engineer en Santiago, remoto o híbrido, de preferencia en equipos que trabajen en inglés.",
   "projects.title": "Proyectos",
   "projects.description":
-    "Proyectos de Manuel Sepúlveda: resultado, rol y enlaces al código o a la demo de cada uno.",
-  "projects.intro": "Cada proyecto con su resultado, mi rol y un enlace al código o a la demo.",
-  "projects.inProgress":
-    "En curso: Salud Hub, que junta datos de Garmin, Hevy, Zepp Life y un registro de comidas, con un coach de IA encima que los lee y me escribe primero. Corre en local; publico el repo cuando esté listo.",
+    "Proyectos de Manuel Sepúlveda: hackatones, productos propios y aplicaciones, con su resultado y sus enlaces.",
+  "projects.intro":
+    "Hackatones y productos propios. Cada ficha cuenta el problema, cómo funciona, qué hice yo y qué le falta.",
   "projects.empty":
     "Las fichas de los proyectos todavía no están publicadas aquí. Mientras tanto, el código está en",
   "projects.year": "Año",
   "projects.status": "Estado",
-  "projects.role": "Rol",
   "projects.repo": "Código",
   "projects.demo": "Demo",
   "projects.video": "Video",
@@ -59,9 +61,9 @@ const es = {
   "status.paused": "en pausa",
   "research.title": "Investigación",
   "research.description":
-    "Tesis de magíster de Manuel Sepúlveda en el CLCERT de la Universidad de Chile, sobre estadísticas de votaciones electrónicas verificables, y formación en ciberseguridad.",
+    "Tesis de magíster de Manuel Sepúlveda en el CLCERT de la Universidad de Chile, sobre cómo publicar estadísticas de una votación electrónica sin romper el secreto del voto.",
   "research.intro":
-    "Mi tesis de magíster en el CLCERT de la Universidad de Chile y formación complementaria en ciberseguridad.",
+    "Mi tesis de magíster en el CLCERT, el laboratorio de criptografía aplicada y ciberseguridad de la Universidad de Chile.",
   "research.institution": "Institución",
   "research.advisors": "Profesores guía",
   "research.status": "Estado",
@@ -71,9 +73,7 @@ const es = {
   "research.doi": "DOI",
   "cv.title": "CV",
   "cv.description":
-    "CV de Manuel Sepúlveda: experiencia, proyectos, formación, premios y habilidades. Se puede guardar como PDF.",
-  "cv.download": "Descargar PDF",
-  "cv.hint": "Se descarga con el diálogo de impresión del navegador: elige «Guardar como PDF».",
+    "CV de Manuel Sepúlveda: experiencia, proyectos, formación, premios y habilidades.",
   "cv.summary": "Perfil",
   "cv.work": "Experiencia",
   "cv.projects": "Proyectos",
@@ -82,7 +82,9 @@ const es = {
   "cv.certificates": "Formación complementaria",
   "cv.skills": "Habilidades",
   "cv.languages": "Idiomas",
-  "cv.interests": "Intereses",
+  "cv.timeline": "Línea de tiempo",
+  "figure.play": "Reproducir la animación",
+  "figure.pause": "Pausar la animación",
   "privacy.contact": "Para cualquier consulta o solicitud sobre tus datos, escríbeme a",
   "colophon.thisBuild": "Esta versión se compiló desde el commit",
   "research.kind.thesis": "Tesis de magíster",
@@ -108,8 +110,6 @@ const en = {
   "theme.aria.dark": "Theme: dark. Switch to system",
   "footer.contact": "Contact",
   "footer.email": "Email",
-  "footer.location": "Location",
-  "footer.timeZone": "Time zone",
   "footer.siteLinks": "About this site",
   "footer.colophon": "Colophon",
   "footer.privacy": "Privacy",
@@ -118,24 +118,28 @@ const en = {
   "home.projects": "Projects",
   "home.allProjects": "All projects",
   "home.research": "Research",
+  "home.researchText":
+    "If three people in a faculty voted the same way, publishing that faculty’s statistics reveals their votes. My thesis looks for a way to publish useful, verifiable statistics without breaking that secrecy. The figure uses sample data.",
   "home.researchLink": "More about the research",
+  "home.ciberlac": "CiberLAC, in Brazil",
+  "home.ciberlacText":
+    "In August 2026 I was one of three students selected to represent Universidad de Chile at the CiberLAC Cybersecurity School in Florianópolis, organized by the Inter-American Development Bank and Red CiberLAC.",
+  "home.ciberlacText2":
+    "It was ten days and 65 hours of courses with students and researchers from across Latin America. What stayed with me most was post-quantum cryptography and blockchain, the topics closest to my thesis.",
   "home.contact": "Contact",
   "home.updated": "Updated:",
   "contact.email": "Email",
-  "contact.location": "Location",
   "contact.availability":
     "I’m looking for work as a backend, full-stack or security engineer in Santiago, remote or hybrid, preferably on teams that work in English.",
   "projects.title": "Projects",
   "projects.description":
-    "Projects by Manuel Sepúlveda: the result, role and a link to the code or demo of each one.",
-  "projects.intro": "Each project with its result, my role and a link to the code or demo.",
-  "projects.inProgress":
-    "In progress: Salud Hub brings together data from Garmin, Hevy, Zepp Life and food logs, with an AI coach on top that reads them and reaches out first. It runs locally; I’ll publish the repo when it’s ready.",
+    "Projects by Manuel Sepúlveda: hackathons, his own products and apps, with their results and links.",
+  "projects.intro":
+    "Hackathons and products of my own. Each page covers the problem, how it works, what I did and what is missing.",
   "projects.empty":
     "The project write-ups are not published here yet. In the meantime, the code is at",
   "projects.year": "Year",
   "projects.status": "Status",
-  "projects.role": "Role",
   "projects.repo": "Code",
   "projects.demo": "Demo",
   "projects.video": "Video",
@@ -145,9 +149,9 @@ const en = {
   "status.paused": "paused",
   "research.title": "Research",
   "research.description":
-    "Manuel Sepúlveda’s master’s thesis at CLCERT, Universidad de Chile, on statistics of verifiable electronic votes, and cybersecurity training.",
+    "Manuel Sepúlveda’s master’s thesis at CLCERT, Universidad de Chile, on publishing statistics of an electronic vote without breaking ballot secrecy.",
   "research.intro":
-    "My master’s thesis at CLCERT, Universidad de Chile, and additional training in cybersecurity.",
+    "My master’s thesis at CLCERT, the applied cryptography and cybersecurity lab of Universidad de Chile.",
   "research.institution": "Institution",
   "research.advisors": "Advisors",
   "research.status": "Status",
@@ -156,10 +160,7 @@ const en = {
   "research.pdf": "PDF",
   "research.doi": "DOI",
   "cv.title": "CV",
-  "cv.description":
-    "Manuel Sepúlveda’s CV: experience, projects, education, awards and skills. It can be saved as a PDF.",
-  "cv.download": "Download PDF",
-  "cv.hint": "It downloads through the browser’s print dialog: choose “Save as PDF”.",
+  "cv.description": "Manuel Sepúlveda’s CV: experience, projects, education, awards and skills.",
   "cv.summary": "Summary",
   "cv.work": "Experience",
   "cv.projects": "Projects",
@@ -168,7 +169,9 @@ const en = {
   "cv.certificates": "Additional training",
   "cv.skills": "Skills",
   "cv.languages": "Languages",
-  "cv.interests": "Interests",
+  "cv.timeline": "Timeline",
+  "figure.play": "Play the animation",
+  "figure.pause": "Pause the animation",
   "privacy.contact": "For any question or request about your data, write to me at",
   "colophon.thisBuild": "This version was built from commit",
   "research.kind.thesis": "Master’s thesis",

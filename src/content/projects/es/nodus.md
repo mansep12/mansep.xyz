@@ -1,7 +1,7 @@
 ---
 title: Nodus
-summary: Compensación multilateral de deudas entre pymes sobre Stellar, con liquidación atómica y cuentas controladas por passkey.
-outcome: "Primer lugar del University Track en Find Your Way Hackathon. En testnet, un círculo de 20 negocios se liquidó en una sola transacción."
+summary: Encuentra pymes que se deben dinero en círculo y cancela todas esas deudas a la vez, moviendo solo la diferencia.
+outcome: "Primer lugar del University Track en Find Your Way Hackathon. Con demo abierta en la red de pruebas de Stellar."
 order: 1
 year: "2026"
 status: done
@@ -83,9 +83,9 @@ Una liquidación sigue este camino: una parte abre la propuesta y el servidor ex
 
 ## Resultado
 
-**Un círculo de 20 negocios se liquidó en testnet en una sola transacción.** Usó el 33 % del cómputo y el 44 % del tamaño que la red permite por transacción.
+**Un círculo de 20 negocios se liquidó en testnet en una sola transacción.** Usó el 33 % del cómputo y el 44 % del tamaño que la red permitía por transacción (3 de octubre de 2026). Las 20 firmas las hizo un script con llaves de prueba.
 
-- Un círculo de 3 negocios se compensó sin mover dinero desde la aplicación web, con la comisión pagada por el relayer.
+- Un círculo de 3 negocios de ejemplo se liquidó desde la aplicación publicada: 270 cancelados moviendo 20, con la comisión pagada por el relayer.
 - Ganó Best University Project, el primer lugar del University Track de Find Your Way Hackathon.
 - La demo corre en testnet con mundos de ejemplo: 11 cuentas reales por mundo y un círculo de tres listo para firmar.
 - Hay pruebas del contrato, del buscador, del indexador, de las firmas y de la interfaz, más pruebas de punta a punta contra testnet. La CI corre formato, lint, typecheck, las pruebas unitarias y el build.
@@ -102,7 +102,7 @@ Nada de esto está auditado. La lista completa de supuestos a revisar está en `
 ## Cómo verificar esto
 
 - **Código:** [github.com/mansep12/nodus](https://github.com/mansep12/nodus), licencia MIT. El contrato está en `contracts/nodus/src/lib.rs`, la revisión de lo que se firma en `apps/web/src/lib/actions.ts` y la verificación de passkeys en `packages/stellar/src/passkey.ts`.
-- **Transacciones en testnet:** el [círculo de 20 negocios](https://stellar.expert/explorer/testnet/tx/da968b3a8e5ec4a1008d67e5f6ef1bc9df330bf922fbb0e58862245558039b63) y el [círculo de 3 sin mover dinero](https://stellar.expert/explorer/testnet/tx/a2f068a9bf2dbdf736ddabf5860edcce487f0bf3230af49e246881f819558fdd). Testnet se reinicia de vez en cuando; si un enlace deja de resolver, `bun run e2e:settle 20` repite la medición del círculo de 20.
+- **Transacciones en testnet:** el [círculo de 20 negocios](https://stellar.expert/explorer/testnet/tx/da968b3a8e5ec4a1008d67e5f6ef1bc9df330bf922fbb0e58862245558039b63) y el [círculo de 3 desde la aplicación publicada](https://stellar.expert/explorer/testnet/tx/1ee32827c52b566dc9e504f19637c537fa8ac7367f39305e621ad5925b9b59ba). Testnet se reinicia de vez en cuando; si un enlace deja de resolver, `bun run e2e:settle 20` repite la medición del círculo de 20.
 - **Demo:** [nodus-stellar.vercel.app](https://nodus-stellar.vercel.app), en testnet y con un activo de prueba, no USDC real.
 - **Correrlo:** con Bun, Rust (target `wasm32v1-none`) y la Stellar CLI: `bun install`, `bun run contract:build`, `bun run contract:test` y `bun run test`. Con la llave del relayer en `packages/e2e/.env`, `bun run deploy:testnet` despliega token, contrato y policy.
 - **Video:** el [pitch en YouTube](https://www.youtube.com/watch?v=HY0Obkx1N60). En su demo los negocios son cuentas de prueba creadas por scripts y las firmas las responde el autenticador virtual del navegador; las transacciones son reales, en testnet.

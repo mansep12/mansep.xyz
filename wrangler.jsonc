@@ -19,11 +19,13 @@
   // the certificate. A www redirect, if added, lives in the zone settings.
   "routes": [{ "pattern": "mansep.xyz", "custom_domain": true }],
   // CV generator (docs/decisions/0009-cv-generator.md). Non-secret limits
-  // live here. CV_GENERATOR_ENABLED is set in the dashboard and survives
-  // deploys (keep_vars), so it works as a kill switch without a deploy.
+  // live here. The generator is paused: CV_GENERATOR_ENABLED is pinned to
+  // "false" so each deploy overrides the dashboard value. Remove it to go back
+  // to the dashboard switch, which survives deploys (keep_vars).
   // Secrets: ANTHROPIC_API_KEY, TURNSTILE_SECRET_KEY (wrangler secret put).
   "keep_vars": true,
   "vars": {
+    "CV_GENERATOR_ENABLED": "false",
     "CV_DAILY_LIMIT": "15",
     "CV_PER_IP_DAILY_LIMIT": "3",
     "TURNSTILE_HOSTNAMES": "mansep.xyz"

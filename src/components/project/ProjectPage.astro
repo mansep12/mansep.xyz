@@ -2,8 +2,10 @@
 /**
  * Case study page, shared by /proyectos/[slug] and /en/projects/[slug].
  *
- * Order: header (with the body's intro line as lede), facts box, pitch video
- * (when the project has a YouTube id and a local poster), then the Markdown
+ * Order: header (with the body's intro line as lede), the project's figure
+ * and facts box (beside the text on wide screens), pitch video
+ * (when the project has a YouTube id and a local poster), screenshot (when it
+ * has one), then the Markdown
  * body split at its `##` headings. The project's architecture diagram (see
  * src/components/diagrams) closes the "Architecture" section, and the "How
  * to verify this" section is rendered as a box. The build fails if the
@@ -14,9 +16,11 @@ import type { Lang } from "../../i18n/locales";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { entrySlug, type ProjectEntry } from "../../lib/content";
 import { diagramFor } from "../diagrams";
+import { figureFor } from "../figures";
 import ProjectFacts from "./ProjectFacts.astro";
 import ProjectHeader from "./ProjectHeader.astro";
-import { posterFor } from "./posters";
+import ProjectImage from "./ProjectImage.astro";
+import { posterFor, screenFor } from "./posters";
 import { requireSection, splitBody } from "./sections";
 import { projectStrings } from "./strings";
 import VerifyBlock from "./VerifyBlock.astro";
@@ -37,10 +41,15 @@ const s = projectStrings[lang];
 const body = splitBody(entry.rendered?.html ?? "");
 const verify = requireSection(body, s.verifyHeading, `Project "${entry.id}"`);
 const Diagram = diagramFor(slug);
+const Figure = figureFor(slug);
 const architecture = Diagram
   ? requireSection(body, s.architectureHeading, `Project "${entry.id}"`)
   : undefined;
 const poster = posterFor(slug);
+const screen = data.image && screenFor(slug);
+if (data.image && !screen) {
+  throw new Error(`Project "${entry.id}": missing src/assets/projects/${slug}-screen`);
+}
 const video =
   data.links.youtubeId && poster && data.links.video
     ? { id: data.links.youtubeId, href: data.links.video, poster }
@@ -57,7 +66,11 @@ const video =
 >
   <article class="project">
     <ProjectHeader lang={lang} data={data} intro={body.intro} />
-    <ProjectFacts lang={lang} data={data} />
+    <div class="side">
+      {Figure && <Figure lang={lang} number={1} />}
+      <ProjectFacts lang={lang} data={data} />
+    </div>
+    <div class="main">
     {
       video && (
         <VideoFacade
@@ -67,6 +80,11 @@ const video =
           href={video.href}
           poster={video.poster}
         />
+      )
+    }
+    {
+      screen && data.image && (
+        <ProjectImage src={screen} alt={data.image.alt} caption={data.image.caption} />
       )
     }
     <div class="body">
@@ -85,15 +103,36 @@ const video =
         )
       }
     </div>
+    </div>
   </article>
 </BaseLayout>
 
 <style>
   @layer components {
-    .project {
+    .project,
+    .side,
+    .main {
       display: grid;
+      align-content: start;
       gap: var(--space-l);
+      min-inline-size: 0;
+    }
+
+    .project > * {
       max-inline-size: var(--measure);
+    }
+
+    @media (min-width: 64rem) {
+      .project {
+        grid-template-columns: var(--measure) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        column-gap: 4rem;
+      }
+
+      .side {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+      }
     }
 
     .body {

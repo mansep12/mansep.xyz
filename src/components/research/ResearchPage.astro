@@ -10,6 +10,7 @@ import type { Lang } from "../../i18n/locales";
 import { useTranslations } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { entrySlug, getResearch } from "../../lib/content";
+import ThesisFigure from "../figures/ThesisFigure.astro";
 
 interface Props {
   lang: Lang;
@@ -43,13 +44,14 @@ const entries = await Promise.all(
         const { title, summary, institution, advisors, status, year, kind, links } = entry.data;
         return (
           <article class="entry" id={slug} aria-labelledby={`${slug}-title`}>
-            <p class="kind mono">{t(researchKindLabels[kind])}</p>
             <h2 id={`${slug}-title`}>{title}</h2>
             <p class="summary">{summary}</p>
             <dl class="facts">
               <div>
                 <dt>{t("research.institution")}</dt>
-                <dd>{institution}</dd>
+                <dd>
+                  {t(researchKindLabels[kind])}, {institution}
+                </dd>
               </div>
               {advisors.length > 0 && (
                 <div>
@@ -66,6 +68,11 @@ const entries = await Promise.all(
                 <dd class="mono">{year}</dd>
               </div>
             </dl>
+            {kind === "thesis" && (
+              <div class="figure">
+                <ThesisFigure lang={lang} number={1} />
+              </div>
+            )}
             <div class="prose">
               <Content />
             </div>
@@ -113,11 +120,6 @@ const entries = await Promise.all(
       max-inline-size: var(--measure);
     }
 
-    .kind {
-      color: var(--color-muted);
-      font-size: var(--step--1);
-    }
-
     .entry h2 {
       font-size: var(--step-3);
     }
@@ -153,6 +155,26 @@ const entries = await Promise.all(
       display: flex;
       flex-wrap: wrap;
       column-gap: var(--space-s);
+    }
+
+    @media (min-width: 64rem) {
+      .entry {
+        grid-template-columns: var(--measure) minmax(0, 1fr);
+        column-gap: 4rem;
+      }
+
+      .entry > * {
+        grid-column: 1;
+      }
+
+      /* Beside the text, from the facts to the end of the entry. */
+      .entry > .figure {
+        position: sticky;
+        inset-block-start: var(--space-m);
+        grid-column: 2;
+        grid-row: 1 / span 6;
+        align-self: start;
+      }
     }
 
     @media (min-width: 40rem) {

@@ -4,7 +4,7 @@
     "label": "Software engineer · backend, applied cryptography and security",
     "email": "contact@mansep.xyz",
     "url": "https://mansep.xyz",
-    "summary": "Construyo backends y contratos inteligentes donde importan las firmas, la privacidad y el origen de los datos. Mi tesis de Magíster en Ciencias, mención Computación, en el CLCERT de la Universidad de Chile, diseña un mecanismo criptográfico para publicar estadísticas de una votación electrónica verificable sin comprometer el secreto del voto. Con Nodus gané el primer lugar del University Track de Find Your Way Hackathon (Tellus y Stellar, octubre de 2026).",
+    "summary": "Soy desarrollador de software con foco en backend, y me especializo en criptografía aplicada y seguridad. Me interesan los sistemas que manejan dinero, votos o datos personales: tienen que funcionar, proteger a las personas y dejar que otros comprueben el resultado. En DIMACOFI llevé un producto completo, de entender qué necesitaban los colegios a dejarlo instalado en uno. La tesis me enseñó a definir bien un problema; las hackatones, a tener algo funcionando en pocos días.",
     "location": {
       "city": "Santiago",
       "countryCode": "CL"
@@ -33,11 +33,11 @@
       "highlights": [
         {
           "id": "clcert.thesis.01",
-          "text": "Mi tesis de magíster en el CLCERT de la Universidad de Chile diseña un mecanismo criptográfico para publicar estadísticas de una votación electrónica verificable sin comprometer el secreto del voto, en el contexto de UParticipa."
+          "text": "Diseñé en mi tesis un mecanismo criptográfico que decide qué estadísticas de una votación se pueden publicar sin abrir los conteos. Trabaja sobre datos cifrados y deja evidencia para que cualquiera compruebe la decisión."
         },
         {
           "id": "clcert.thesis.02",
-          "text": "La tesis busca que las estadísticas publicadas de una votación sean útiles sin romper el secreto del voto ni la verificabilidad de punta a punta."
+          "text": "Validé el mecanismo de la tesis con un prototipo en Python, en el contexto de UParticipa: en todos los casos evaluados, la decisión sobre datos cifrados coincidió con la que se tomaría viendo los conteos."
         }
       ]
     },
@@ -50,19 +50,11 @@
       "highlights": [
         {
           "id": "dimacofi.kiosk.01",
-          "text": "Desarrollé desde cero, frontend y backend, un tótem educacional: una plataforma interactiva multi-tenant para colegios en pantalla táctil, que quedó instalada en un establecimiento educacional. Stack: React, Electron, FastAPI, SQLModel, Cloud SQL, Cloud Storage, Cloud Run y Docker."
+          "text": "Desarrollé desde cero, frontend y backend, un tótem táctil para colegios, que quedó instalado en un establecimiento. Levanté las necesidades con los equipos comercial y de marketing, y lo diseñé multi-tenant para separar los datos de cada colegio. Stack: React, Electron, FastAPI, SQLModel, Cloud SQL, Cloud Storage, Cloud Run y Docker."
         },
         {
           "id": "dimacofi.kiosk.02",
-          "text": "En el tótem educacional implementé autenticación JWT con roles (administrador, docente y alumno), login por QR para la pantalla táctil, carga de documentos docentes e impresión de documentos para alumnos."
-        },
-        {
-          "id": "dimacofi.kiosk.03",
-          "text": "Integré el tótem educacional con impresoras reales: PaperCut para controlar cuotas y costos de impresión, y SNMP para monitorear tóner, papel y errores."
-        },
-        {
-          "id": "dimacofi.kiosk.04",
-          "text": "Levanté con los equipos de marketing y comercial de DIMACOFI las necesidades de distintos colegios, y las resolví con un diseño multi-tenant que separa datos y configuración por establecimiento."
+          "text": "En el tótem para colegios implementé login por QR, roles con JWT e impresión de documentos en impresoras reales, con cuotas y costos en PaperCut y monitoreo por SNMP."
         },
         {
           "id": "dimacofi.rpa.01",
@@ -70,15 +62,11 @@
         },
         {
           "id": "dimacofi.rpa.02",
-          "text": "Diseñé en Python el flujo de la automatización de direcciones sobre Oracle EBS: normalización y deduplicación en SQLite, enriquecimiento por lotes contra Oracle, reportes de casos no encontrados o ambiguos para revisión manual y Selenium con logs."
+          "text": "Diseñé esa automatización de direcciones en Python: deduplicación en SQLite, cruce por lotes contra Oracle, reporte de casos ambiguos para revisión manual y carga con Selenium."
         },
         {
           "id": "dimacofi.assistant.01",
-          "text": "En mi primera práctica profesional en DIMACOFI (enero a marzo de 2024) construí una demo funcional de asistente virtual con IA para atención al cliente por WhatsApp, con generación de tickets mediante una API interna, recomendaciones de productos con imágenes y verificación de correo por PIN. Stack: Botpress, ChatGPT Assistants, Make y WhatsApp Business."
-        },
-        {
-          "id": "dimacofi.assistant.02",
-          "text": "En la demo del asistente virtual con IA condicioné las funciones críticas a una verificación previa controlada por el estado del flujo en Botpress, en vez de confiar solo en las instrucciones al modelo de lenguaje."
+          "text": "En mi primera práctica en DIMACOFI (enero a marzo de 2024) construí una demo de asistente con IA para atención al cliente por WhatsApp, que crea tickets, recomienda productos y verifica el correo con un PIN antes de las funciones críticas. Stack: Botpress, ChatGPT Assistants, Make y WhatsApp Business."
         }
       ]
     }
@@ -88,7 +76,7 @@
       "institution": "Universidad de Chile",
       "url": "https://uchile.cl",
       "studyType": "Magíster en Ciencias, mención Computación",
-      "startDate": "2025",
+      "startDate": "2025-03",
       "summary": "Programa de doble titulación con Ingeniería Civil en Computación: una sola tesis completa ambos grados. Tesis en el CLCERT."
     },
     {
@@ -100,6 +88,12 @@
     }
   ],
   "awards": [
+    {
+      "title": "Segundo lugar del Track 05 (Infraestructura y Dev Tools)",
+      "date": "2026-12",
+      "awarder": "Hack Infra Futuro 2026",
+      "summary": "Con Relevo, un scheduler de agentes de IA, en un equipo de cuatro, en la hackatón más grande de Chile según sus organizadores. Fuimos uno de los 15 equipos que presentaron en el escenario."
+    },
     {
       "title": "Best University Project (primer lugar del University Track)",
       "date": "2026-10",
@@ -124,12 +118,13 @@
       "name": "Backend",
       "keywords": [
         "FastAPI",
+        "Django",
+        "Node.js",
         "SQLModel",
         "Pydantic",
         "APIs REST",
         "JWT",
         "Spring Boot",
-        "Django",
         "Flask"
       ]
     },
@@ -168,7 +163,8 @@
         "RSA-OAEP",
         "PBKDF2",
         "Passkeys (WebAuthn)",
-        "Stellar y Soroban"
+        "Stellar y Soroban",
+        "Pruebas de conocimiento cero"
       ]
     },
     {
@@ -186,32 +182,7 @@
       "fluency": "B2, acreditado por examen universitario"
     }
   ],
-  "interests": [
-    { "name": "Cardistry" },
-    { "name": "Ciclismo de ruta" },
-    { "name": "Fútbol" },
-    { "name": "Running" }
-  ],
   "projects": [
-    {
-      "name": "Relevo",
-      "description": "Scheduler de agentes de IA sobre Pi Durable: lo urgente pasa sin agrandar la máquina y los agentes de fondo ceden su cupo en un punto seguro y retoman donde iban. Hecho en Hack Infra Futuro 2026; segundo lugar del Track 05 (Infraestructura y Dev Tools).",
-      "url": "https://www.npmjs.com/package/relevo-ai",
-      "startDate": "2026-12",
-      "endDate": "2026-12",
-      "roles": ["Desarrollo, en un equipo de 4"],
-      "keywords": ["TypeScript", "Node.js", "SQLite", "MCP"],
-      "highlights": [
-        {
-          "id": "relevo.hackathon.01",
-          "text": "En Hack Infra Futuro 2026, en 24 horas y en un equipo de 4, construimos Relevo, un scheduler de agentes de IA que atiende lo urgente sin agrandar la máquina ni matar a los agentes de fondo, que ceden su cupo en un punto seguro y retoman donde iban. Obtuvimos el segundo lugar del Track 05 (Infraestructura y Dev Tools) y fuimos uno de los 15 equipos que presentaron en el escenario."
-        },
-        {
-          "id": "relevo.scheduler.01",
-          "text": "En Relevo implementé la política de scheduling editable en vivo, el ajuste de cupos según objetivos de CPU y memoria, el control de ejecuciones (cancelar, priorizar, drenar) y la conexión a proveedores de modelos y a herramientas MCP. En simulación con 8 cupos, la espera p95 de las tareas urgentes bajó de 178 s a 6 s sin reducir el trabajo de fondo completado."
-        }
-      ]
-    },
     {
       "name": "Nodus",
       "description": "Compensación multilateral de deudas entre pymes sobre Stellar: detecta círculos de deuda y los liquida de forma atómica moviendo solo el saldo neto.",
@@ -232,19 +203,94 @@
       ]
     },
     {
-      "name": "Pulso Fiscal",
-      "description": "Plataforma abierta de transparencia sobre los gastos operacionales del Senado de Chile. MVP.",
-      "url": "https://github.com/mansep12/pulso-fiscal",
-      "startDate": "2026-05",
-      "keywords": ["Python", "Supabase", "PostgreSQL", "Next.js"],
+      "name": "Relevo",
+      "description": "Scheduler de agentes de IA sobre Pi Durable: lo urgente pasa sin agrandar la máquina y los agentes de fondo ceden su cupo en un punto seguro y retoman donde iban. Hecho en Hack Infra Futuro 2026; segundo lugar del Track 05 (Infraestructura y Dev Tools).",
+      "url": "https://github.com/fjararibet/relevo",
+      "startDate": "2026-12",
+      "endDate": "2026-12",
+      "roles": ["Desarrollo, en un equipo de 4"],
+      "keywords": ["TypeScript", "Node.js", "SQLite", "MCP"],
       "highlights": [
         {
-          "id": "pulso-fiscal.provenance.01",
-          "text": "Diseñé el ETL en Python de Pulso Fiscal para que cada dato publicado conserve la URL de la fuente oficial, la fecha de captura y el hash SHA-256 del recurso descargado."
+          "id": "relevo.hackathon.01",
+          "text": "En Hack Infra Futuro 2026, en 24 horas y en un equipo de 4, construimos Relevo, un scheduler de agentes de IA que atiende lo urgente sin agrandar la máquina ni matar a los agentes de fondo, que ceden su cupo en un punto seguro y retoman donde iban. Obtuvimos el segundo lugar del Track 05 (Infraestructura y Dev Tools) y fuimos uno de los 15 equipos que presentaron en el escenario."
         },
         {
-          "id": "pulso-fiscal.mvp.01",
-          "text": "Construí el MVP de Pulso Fiscal, que convierte los gastos operacionales del Senado de Chile desde 2021 en rankings y tablas comparables, con migraciones versionadas en Supabase/PostgreSQL y un frontend en Next.js. Código bajo licencia MIT y datos bajo CC BY 4.0."
+          "id": "relevo.scheduler.01",
+          "text": "En Relevo implementé la política de scheduling editable en vivo, el ajuste de cupos según objetivos de CPU y memoria, el control de ejecuciones (cancelar, priorizar, drenar) y la conexión a proveedores de modelos y a herramientas MCP. En simulación con 8 cupos, la espera p95 de las tareas urgentes bajó de 178 s a 6 s sin reducir el trabajo de fondo completado."
+        }
+      ]
+    },
+    {
+      "name": "Quipu",
+      "description": "Pagos a contratistas sobre Stellar que se congelan si suficientes trabajadores avisan, de forma anónima, que les deben el sueldo. Hecho para la hackatón Build Your Bridge.",
+      "url": "https://github.com/mansep12/quipu",
+      "startDate": "2026-12",
+      "endDate": "2026-12",
+      "roles": ["Diseño y desarrollo, individual"],
+      "keywords": [
+        "Rust",
+        "Soroban",
+        "Semaphore",
+        "Groth16",
+        "TypeScript",
+        "Next.js",
+        "PostgreSQL"
+      ],
+      "highlights": [
+        {
+          "id": "quipu.proofs.01",
+          "text": "Implementé en Rust el contrato Soroban de Quipu, que verifica pruebas de conocimiento cero (Groth16, Semaphore) generadas en el teléfono de cada trabajador: comprueba que quien avisa está en la lista sin saber quién es. Tiene 75 pruebas, entre unitarias, de ataque y de secuencias aleatorias."
+        },
+        {
+          "id": "quipu.testnet.01",
+          "text": "Probé Quipu de punta a punta en testnet, con avisos desde tres navegadores distintos que congelaron un pago, y dejé una demo pública que se recorre sin registro."
+        }
+      ]
+    },
+    {
+      "name": "Kuantis",
+      "description": "Producto propio, en desarrollo: quita datos personales de documentos PDF en español para cumplir la Ley 21.719, dentro de la infraestructura del cliente. Repositorio privado.",
+      "startDate": "2026-11",
+      "roles": ["Producto y desarrollo, individual"],
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "spaCy",
+        "Presidio",
+        "ONNX Runtime",
+        "React",
+        "TypeScript",
+        "Docker"
+      ],
+      "highlights": [
+        {
+          "id": "kuantis.detection.01",
+          "text": "En Kuantis construí la detección en capas de datos personales (reglas con validación de RUT, un modelo de NER clínico y uno zero-shot), con seudónimos consistentes por expediente, políticas por sector y revisión humana obligatoria."
+        },
+        {
+          "id": "kuantis.verification.01",
+          "text": "Kuantis vuelve a leer cada PDF antes de entregarlo y bloquea la entrega si sobrevive un dato. En un set sintético de 300 documentos, ninguno de los 1.987 identificadores directos llegó completo a la salida, y la verificación bloqueó 73 documentos."
+        }
+      ]
+    },
+    {
+      "name": "Salud Hub",
+      "description": "Aplicación web personal que junta alimentación, entrenamiento, sueño y peso desde Garmin, Hevy, Zepp y Open Food Facts, con un coach de IA. Repositorio privado.",
+      "startDate": "2026",
+      "roles": ["Diseño y desarrollo, individual"],
+      "keywords": [
+        "Django",
+        "Django REST Framework",
+        "PostgreSQL",
+        "React",
+        "TypeScript",
+        "API de Claude"
+      ],
+      "highlights": [
+        {
+          "id": "salud-hub.app.01",
+          "text": "Construí Salud Hub con Django, PostgreSQL y React: una cola de trabajos sincroniza las fuentes, el coach pide aprobación antes de cambiar un plan y el gasto en IA tiene un presupuesto. Tiene pruebas de backend y de navegador."
         }
       ]
     },
@@ -271,24 +317,6 @@
         {
           "id": "pulso-urbano.fullstack.01",
           "text": "En Pulso Urbano contribuí al frontend, al mapa interactivo con MapLibre GL y a la integración de datos (GTFS de DTPM, ciclovías del OCUC, comunas y ruido), con las comunas leídas desde Cloudflare D1."
-        }
-      ]
-    },
-    {
-      "name": "Gestor de contraseñas",
-      "description": "Gestor de contraseñas con cifrado en el navegador, hecho para el curso Introducción a la Criptografía Moderna.",
-      "url": "https://github.com/mansep12/password-manager",
-      "startDate": "2024",
-      "endDate": "2024",
-      "keywords": ["React", "FastAPI", "SQLModel", "Web Crypto API"],
-      "highlights": [
-        {
-          "id": "password-manager.crypto.01",
-          "text": "En el gestor de contraseñas todo se cifra en el navegador con la Web Crypto API: una clave AES derivada de la contraseña maestra con PBKDF2 protege las contraseñas guardadas y la clave privada RSA-OAEP de cada usuario, que sirve para compartir contraseñas entre usuarios."
-        },
-        {
-          "id": "password-manager.limits.01",
-          "text": "Documenté las limitaciones conocidas del gestor de contraseñas: AES-CBC no es autenticado (hoy elegiría AES-GCM), 100.000 iteraciones de PBKDF2 están bajo la guía actual de OWASP y la contraseña maestra también llega al servidor en el registro."
         }
       ]
     }

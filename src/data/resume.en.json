@@ -4,7 +4,7 @@
     "label": "Software engineer · backend, applied cryptography and security",
     "email": "contact@mansep.xyz",
     "url": "https://mansep.xyz",
-    "summary": "I build backends and smart contracts where signatures, privacy and data provenance matter. My M.Sc. thesis in Computer Science at CLCERT, Universidad de Chile, designs a cryptographic mechanism to publish statistics of a verifiable electronic vote without compromising ballot secrecy. With Nodus I won Best University Project (1st place, University Track) at Find Your Way Hackathon (Tellus and Stellar, October 2026).",
+    "summary": "I’m a software developer focused on backend, specializing in applied cryptography and security. I’m drawn to systems that handle money, votes or personal data: they have to work, protect people and let others check the result. At DIMACOFI I took a whole product from understanding what schools needed to having it installed in one. My thesis taught me to define a problem well; hackathons, to get something working within days.",
     "location": {
       "city": "Santiago",
       "countryCode": "CL"
@@ -33,11 +33,11 @@
       "highlights": [
         {
           "id": "clcert.thesis.01",
-          "text": "My master’s thesis at CLCERT, Universidad de Chile, designs a cryptographic mechanism to publish statistics of a verifiable electronic vote without compromising ballot secrecy, in the context of UParticipa."
+          "text": "In my thesis, designed a cryptographic mechanism that decides which statistics of a vote can be published without opening the counts. It works on encrypted data and leaves evidence so anyone can check the decision."
         },
         {
           "id": "clcert.thesis.02",
-          "text": "The thesis aims for published voting statistics that are useful without breaking ballot secrecy or end-to-end verifiability."
+          "text": "Validated the thesis mechanism with a Python prototype, in the context of UParticipa: in every case evaluated, the decision on encrypted data matched the one that would be made by looking at the counts."
         }
       ]
     },
@@ -50,19 +50,11 @@
       "highlights": [
         {
           "id": "dimacofi.kiosk.01",
-          "text": "Built an educational kiosk from scratch, frontend and backend: a multi-tenant interactive touchscreen platform for schools, installed in a school. Stack: React, Electron, FastAPI, SQLModel, Cloud SQL, Cloud Storage, Cloud Run and Docker."
+          "text": "Built a touchscreen kiosk for schools from scratch, frontend and backend, which was installed in a school. Gathered the needs with the sales and marketing teams, and made it multi-tenant to keep each school’s data separate. Stack: React, Electron, FastAPI, SQLModel, Cloud SQL, Cloud Storage, Cloud Run and Docker."
         },
         {
           "id": "dimacofi.kiosk.02",
-          "text": "In the educational kiosk, implemented JWT authentication with roles (administrator, teacher and student), QR login for the touchscreen, document uploads for teachers and document printing for students."
-        },
-        {
-          "id": "dimacofi.kiosk.03",
-          "text": "Connected the educational kiosk to real printers: PaperCut to control print quotas and costs, and SNMP to monitor toner, paper and errors."
-        },
-        {
-          "id": "dimacofi.kiosk.04",
-          "text": "Gathered the needs of different schools with DIMACOFI’s marketing and sales teams, and met them with a multi-tenant design that separates data and configuration per school."
+          "text": "In the school kiosk, implemented QR login, roles with JWT and document printing on real printers, with quotas and costs in PaperCut and monitoring over SNMP."
         },
         {
           "id": "dimacofi.rpa.01",
@@ -70,15 +62,11 @@
         },
         {
           "id": "dimacofi.rpa.02",
-          "text": "Designed the Python workflow behind the Oracle EBS address automation: normalization and deduplication in SQLite, batch enrichment against Oracle, reports of missing or ambiguous matches for manual review, and Selenium with logs."
+          "text": "Designed that address automation in Python: deduplication in SQLite, batch matching against Oracle, a report of ambiguous cases for manual review and entry with Selenium."
         },
         {
           "id": "dimacofi.assistant.01",
-          "text": "During my first internship at DIMACOFI (January to March 2024), built a working demo of an AI virtual assistant for customer service over WhatsApp, with ticket creation through an internal API, product recommendations with images and email verification by PIN. Stack: Botpress, ChatGPT Assistants, Make and WhatsApp Business."
-        },
-        {
-          "id": "dimacofi.assistant.02",
-          "text": "In the AI virtual assistant demo, gated critical functions behind a prior verification enforced by the flow state in Botpress, instead of relying only on instructions to the language model."
+          "text": "During my first internship at DIMACOFI (January to March 2024), built a demo of an AI assistant for customer service over WhatsApp that creates tickets, recommends products and verifies the email with a PIN before critical functions. Stack: Botpress, ChatGPT Assistants, Make and WhatsApp Business."
         }
       ]
     }
@@ -88,7 +76,7 @@
       "institution": "Universidad de Chile",
       "url": "https://uchile.cl",
       "studyType": "M.Sc. in Computer Science (Magíster en Ciencias, mención Computación)",
-      "startDate": "2025",
+      "startDate": "2025-03",
       "summary": "Double degree program with Computer Engineering: one thesis completes both degrees. Thesis at CLCERT."
     },
     {
@@ -100,6 +88,12 @@
     }
   ],
   "awards": [
+    {
+      "title": "2nd place, Track 05 (Infrastructure and Dev Tools)",
+      "date": "2026-12",
+      "awarder": "Hack Infra Futuro 2026",
+      "summary": "With Relevo, a scheduler for AI agents, in a team of four, at Chile’s largest hackathon according to its organizers. We were one of the 15 teams that presented on stage."
+    },
     {
       "title": "Best University Project (1st place, University Track)",
       "date": "2026-10",
@@ -124,12 +118,13 @@
       "name": "Backend",
       "keywords": [
         "FastAPI",
+        "Django",
+        "Node.js",
         "SQLModel",
         "Pydantic",
         "REST APIs",
         "JWT",
         "Spring Boot",
-        "Django",
         "Flask"
       ]
     },
@@ -168,7 +163,8 @@
         "RSA-OAEP",
         "PBKDF2",
         "Passkeys (WebAuthn)",
-        "Stellar and Soroban"
+        "Stellar and Soroban",
+        "Zero-knowledge proofs"
       ]
     },
     {
@@ -186,32 +182,7 @@
       "fluency": "B2, certified by a university exam"
     }
   ],
-  "interests": [
-    { "name": "Cardistry" },
-    { "name": "Road cycling" },
-    { "name": "Football" },
-    { "name": "Running" }
-  ],
   "projects": [
-    {
-      "name": "Relevo",
-      "description": "AI agent scheduler on Pi Durable: urgent work gets through without scaling up the machine, while background agents yield their slot at a safe point and resume where they left off. Built at Hack Infra Futuro 2026; 2nd place in Track 05 (Infrastructure and Dev Tools).",
-      "url": "https://www.npmjs.com/package/relevo-ai",
-      "startDate": "2026-12",
-      "endDate": "2026-12",
-      "roles": ["Development, in a team of 4"],
-      "keywords": ["TypeScript", "Node.js", "SQLite", "MCP"],
-      "highlights": [
-        {
-          "id": "relevo.hackathon.01",
-          "text": "At Hack Infra Futuro 2026, in 24 hours and in a team of 4, we built Relevo, an AI agent scheduler that serves urgent work without scaling up the machine or killing background agents, which yield their slot at a safe point and resume where they left off. We took 2nd place in Track 05 (Infrastructure and Dev Tools) and were one of the 15 teams that pitched on the main stage."
-        },
-        {
-          "id": "relevo.scheduler.01",
-          "text": "In Relevo, implemented the live-editable scheduling policy, slot limits driven by CPU and memory targets, run control (cancel, reprioritize, drain) and connections to model providers and MCP tools. In a simulation with 8 slots, p95 wait for urgent tasks dropped from 178 s to 6 s with no loss in completed background work."
-        }
-      ]
-    },
     {
       "name": "Nodus",
       "description": "Multilateral debt netting for SMEs on Stellar: it finds cycles of debt and settles them atomically, moving only the net balance.",
@@ -232,19 +203,94 @@
       ]
     },
     {
-      "name": "Pulso Fiscal",
-      "description": "Open transparency platform for the operational expenses of the Chilean Senate. MVP.",
-      "url": "https://github.com/mansep12/pulso-fiscal",
-      "startDate": "2026-05",
-      "keywords": ["Python", "Supabase", "PostgreSQL", "Next.js"],
+      "name": "Relevo",
+      "description": "AI agent scheduler on Pi Durable: urgent work gets through without scaling up the machine, while background agents yield their slot at a safe point and resume where they left off. Built at Hack Infra Futuro 2026; 2nd place in Track 05 (Infrastructure and Dev Tools).",
+      "url": "https://github.com/fjararibet/relevo",
+      "startDate": "2026-12",
+      "endDate": "2026-12",
+      "roles": ["Development, in a team of 4"],
+      "keywords": ["TypeScript", "Node.js", "SQLite", "MCP"],
       "highlights": [
         {
-          "id": "pulso-fiscal.provenance.01",
-          "text": "Designed the Python ETL of Pulso Fiscal so every published datum keeps its official source URL, capture date and the SHA-256 hash of the downloaded resource."
+          "id": "relevo.hackathon.01",
+          "text": "At Hack Infra Futuro 2026, in 24 hours and in a team of 4, we built Relevo, an AI agent scheduler that serves urgent work without scaling up the machine or killing background agents, which yield their slot at a safe point and resume where they left off. We took 2nd place in Track 05 (Infrastructure and Dev Tools) and were one of the 15 teams that pitched on the main stage."
         },
         {
-          "id": "pulso-fiscal.mvp.01",
-          "text": "Built the MVP of Pulso Fiscal, which turns the Chilean Senate’s operational expenses since 2021 into comparable rankings and tables, with versioned Supabase/PostgreSQL migrations and a Next.js frontend. Code under the MIT License, data under CC BY 4.0."
+          "id": "relevo.scheduler.01",
+          "text": "In Relevo, implemented the live-editable scheduling policy, slot limits driven by CPU and memory targets, run control (cancel, reprioritize, drain) and connections to model providers and MCP tools. In a simulation with 8 slots, p95 wait for urgent tasks dropped from 178 s to 6 s with no loss in completed background work."
+        }
+      ]
+    },
+    {
+      "name": "Quipu",
+      "description": "Contractor payments on Stellar that freeze if enough workers report, anonymously, that they are owed wages. Built for the Build Your Bridge hackathon.",
+      "url": "https://github.com/mansep12/quipu",
+      "startDate": "2026-12",
+      "endDate": "2026-12",
+      "roles": ["Design and development, solo"],
+      "keywords": [
+        "Rust",
+        "Soroban",
+        "Semaphore",
+        "Groth16",
+        "TypeScript",
+        "Next.js",
+        "PostgreSQL"
+      ],
+      "highlights": [
+        {
+          "id": "quipu.proofs.01",
+          "text": "Implemented Quipu’s Soroban contract in Rust, which verifies zero-knowledge proofs (Groth16, Semaphore) created on each worker’s phone: it checks that whoever reports is on the list without knowing who they are. It has 75 tests, including unit, attack and random-sequence tests."
+        },
+        {
+          "id": "quipu.testnet.01",
+          "text": "Tested Quipu end to end on testnet, with reports from three different browsers that froze a payment, and published a demo anyone can try without signing up."
+        }
+      ]
+    },
+    {
+      "name": "Kuantis",
+      "description": "My own product, in development: it removes personal data from Spanish-language PDFs to comply with Chile’s Law 21.719, inside the client’s infrastructure. Private repository.",
+      "startDate": "2026-11",
+      "roles": ["Product and development, solo"],
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "spaCy",
+        "Presidio",
+        "ONNX Runtime",
+        "React",
+        "TypeScript",
+        "Docker"
+      ],
+      "highlights": [
+        {
+          "id": "kuantis.detection.01",
+          "text": "In Kuantis, built layered detection of personal data (rules with RUT validation, a clinical NER model and a zero-shot one), with consistent pseudonyms per case, policies per sector and mandatory human review."
+        },
+        {
+          "id": "kuantis.verification.01",
+          "text": "Kuantis reads each PDF again before delivery and blocks it if any data survives. On a synthetic set of 300 documents, none of the 1,987 direct identifiers reached the output in full, and the check blocked 73 documents."
+        }
+      ]
+    },
+    {
+      "name": "Salud Hub",
+      "description": "Personal web app that brings together food, training, sleep and weight from Garmin, Hevy, Zepp and Open Food Facts, with an AI coach. Private repository.",
+      "startDate": "2026",
+      "roles": ["Design and development, solo"],
+      "keywords": [
+        "Django",
+        "Django REST Framework",
+        "PostgreSQL",
+        "React",
+        "TypeScript",
+        "Claude API"
+      ],
+      "highlights": [
+        {
+          "id": "salud-hub.app.01",
+          "text": "Built Salud Hub with Django, PostgreSQL and React: a job queue syncs the sources, the coach asks for approval before changing a plan, and AI spending has a budget. It has backend and browser tests."
         }
       ]
     },
@@ -271,24 +317,6 @@
         {
           "id": "pulso-urbano.fullstack.01",
           "text": "In Pulso Urbano, contributed to the frontend, the interactive MapLibre GL map and data integration (DTPM’s GTFS, OCUC cycle lanes, communes and noise), with communes read from Cloudflare D1."
-        }
-      ]
-    },
-    {
-      "name": "Password manager",
-      "description": "Password manager with in-browser encryption, built for the Introduction to Modern Cryptography course.",
-      "url": "https://github.com/mansep12/password-manager",
-      "startDate": "2024",
-      "endDate": "2024",
-      "keywords": ["React", "FastAPI", "SQLModel", "Web Crypto API"],
-      "highlights": [
-        {
-          "id": "password-manager.crypto.01",
-          "text": "In the password manager, everything is encrypted in the browser with the Web Crypto API: an AES key derived from the master password with PBKDF2 protects saved passwords and each user’s RSA-OAEP private key, which is used to share passwords between users."
-        },
-        {
-          "id": "password-manager.limits.01",
-          "text": "Documented the password manager’s known limitations: AES-CBC is not authenticated (AES-GCM would be the choice today), 100,000 PBKDF2 iterations is below current OWASP guidance, and the master password also reaches the server at sign-up."
         }
       ]
     }

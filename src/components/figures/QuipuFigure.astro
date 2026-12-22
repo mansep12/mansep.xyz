@@ -1,0 +1,183 @@
+---
+/**
+ * Quipu: 22 workers hang from the cord, all alike. A zero-knowledge proof
+ * lets any of them report unpaid wages without showing which one; three
+ * reports (the demo's threshold) freeze the payment. Played, each report
+ * leaves a phone, goes through the proof and comes out as a nameless knot.
+ */
+import type { Lang } from "../../i18n/locales";
+import Plate from "./Plate.astro";
+
+interface Props {
+  lang: Lang;
+  number: number;
+}
+
+const { lang, number } = Astro.props;
+
+const text = {
+  es: {
+    title: "Tres avisos anónimos congelan un pago",
+    desc: "Una cuerda con 22 hilos iguales, uno por trabajador. Los hilos entran a una franja que oculta quién es quién: la prueba de conocimiento cero. Del otro lado sale un solo hilo con tres nudos, que son tres avisos, y el pago queda congelado.",
+    workers: "22 trabajadores",
+    proof: "Prueba de conocimiento cero",
+    reports: "3 avisos, sin nombres",
+    count: ["1 aviso, sin nombre", "2 avisos, sin nombres"],
+    held: "Pago retenido",
+    frozen: "Pago congelado",
+  },
+  en: {
+    title: "Three anonymous reports freeze a payment",
+    desc: "A cord with 22 identical strings, one per worker. The strings go into a band that hides who is who: the zero-knowledge proof. A single string comes out on the other side with three knots, which are three reports, and the payment is frozen.",
+    workers: "22 workers",
+    proof: "Zero-knowledge proof",
+    reports: "3 reports, no names",
+    count: ["1 report, no name", "2 reports, no names"],
+    held: "Payment held",
+    frozen: "Payment frozen",
+  },
+}[lang];
+
+const WORKERS = 22;
+const strings = Array.from({ length: WORKERS }, (_, index) => {
+  const t = index / (WORKERS - 1);
+  const x = 30 + t * 340;
+  const y = 44 + 14 * Math.sin(Math.PI * t);
+  const sway = Math.sin(index * 1.7) * 5;
+  return {
+    x,
+    y,
+    d: `M${x.toFixed(1)} ${y.toFixed(1)}C${(x + sway).toFixed(1)} 80 ${(x - sway).toFixed(1)} 105 ${x.toFixed(1)} 142`,
+  };
+});
+const knots = [204, 222, 240];
+/** Strings that report while the figure plays. */
+const reporting = [4, 17, 10].map((index) => strings[index] ?? strings[0]);
+---
+
+<Plate lang={lang} id="fig-quipu" number={number} name="Quipu" height={292} title={text.title} desc={text.desc}>
+  <defs>
+    <pattern id="fig-quipu-screen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" class="screen"></path>
+    </pattern>
+  </defs>
+  <text class="f-text" x="200" y="22" text-anchor="middle">{text.workers}</text>
+  {strings.map(({ d }) => <path class="string" d={d} />)}
+  <path class="cord" d="M12 40C100 64 300 64 388 40"></path>
+  {strings.map(({ x, y }) => <circle class="hitch" cx={x.toFixed(1)} cy={y.toFixed(1)} r="3" />)}
+
+  {
+    reporting.map(({ x, y, d }) => (
+      <g class="report f-later">
+        <path class="string" d={d} />
+        <circle class="phone" cx={x.toFixed(1)} cy={y.toFixed(1)} r="5" />
+        <circle class="signal" r="4.5" />
+      </g>
+    ))
+  }
+
+  <rect class="band" x="16" y="134" width="368" height="42"></rect>
+  <rect class="band screened" x="16" y="134" width="368" height="42"></rect>
+  <rect class="flash f-later" x="16" y="134" width="368" height="42"></rect>
+  <rect class="tag" x="80" y="146" width="240" height="18"></rect>
+  <text class="f-text" x="200" y="158.5" text-anchor="middle">{text.proof}</text>
+
+  <path class="cord" d="M200 176V268"></path>
+  {
+    knots.map((y) => (
+      <g class="knot f-pop">
+        <path d={`M193 ${y - 5}C186 ${y} 193 ${y + 7} 200 ${y + 5}C209 ${y + 3} 210 ${y - 5} 202 ${y - 6}C195 ${y - 7} 190 ${y + 1} 196 ${y + 5}`} />
+      </g>
+    ))
+  }
+  {text.count.map((count) => <text class="f-text count f-later" x="184" y="225.5" text-anchor="end">{count}</text>)}
+  <text class="f-text total" x="184" y="225.5" text-anchor="end">{text.reports}</text>
+  <g class="held f-later">
+    <rect x="246" y="209" width="126" height="26"></rect>
+    <text class="f-text" x="309" y="225.5" text-anchor="middle">{text.held}</text>
+  </g>
+  <g class="outcome">
+    <path class="f-guide risk" d="M212 222H246"></path>
+    <rect class="frozen" x="246" y="209" width="126" height="26"></rect>
+    <text class="f-text risk" x="309" y="225.5" text-anchor="middle">{text.frozen}</text>
+  </g>
+</Plate>
+
+<script>
+  import "../../scripts/figures/quipu";
+</script>
+
+<style>
+  @layer components {
+    .string,
+    .cord {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-linecap: round;
+    }
+
+    .string {
+      stroke-width: 1.4;
+    }
+
+    .report .string {
+      stroke-width: 3.4;
+    }
+
+    .phone,
+    .signal,
+    .flash {
+      fill: var(--fig-3);
+    }
+
+    .held rect {
+      fill: var(--fig-1);
+      stroke: var(--color-accent);
+      stroke-width: 0.9;
+    }
+
+    .cord {
+      stroke-width: 4;
+    }
+
+    .hitch {
+      fill: var(--fig-0);
+      stroke: var(--color-accent);
+      stroke-width: 1.2;
+    }
+
+    .screen {
+      stroke: var(--fig-2);
+      stroke-width: 0.9;
+    }
+
+    .band {
+      fill: var(--fig-1);
+      stroke: var(--color-accent);
+      stroke-width: 0.9;
+    }
+
+    .screened {
+      fill: url("#fig-quipu-screen");
+    }
+
+    .tag {
+      fill: var(--color-bg);
+      stroke: var(--color-accent);
+      stroke-width: 0.8;
+    }
+
+    .knot path {
+      fill: var(--fig-0);
+      stroke: var(--color-accent);
+      stroke-width: 2.6;
+      stroke-linejoin: round;
+    }
+
+    .frozen {
+      fill: var(--fig-risk);
+      stroke: var(--color-highlight);
+      stroke-width: 0.9;
+    }
+  }
+</style>

@@ -6,6 +6,13 @@ decision-makers: Manuel Sepúlveda
 
 # CV generator: verified highlights, selected by Claude, printed by the browser
 
+> **Paused on 2026-12-22.** The form and the PDF button were not working for
+> visitors, so `/cv` only shows the CV. The code stays: `CvPage.astro` no
+> longer renders `CvGenerator`, and `wrangler.jsonc` pins
+> `CV_GENERATOR_ENABLED` to `false`, so `/api/cv` answers `503`. To resume,
+> undo both, bring back the print button and restore the CV generator section
+> of the privacy pages (all in the git history).
+
 ## Context and Problem Statement
 
 The CV page (`/cv`, `/en/cv`) shows one CV for everyone. A visitor who is

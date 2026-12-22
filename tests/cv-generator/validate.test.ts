@@ -92,11 +92,11 @@ describe("checkRewrite: accepts light rephrasing", () => {
   });
 
   it("accepts a sentence that opens with a neutral verb", () => {
-    const provenance = item(en, "pulso-fiscal.provenance.01");
+    const proofs = item(en, "quipu.proofs.01");
     expect(
       reason(
-        "Designed a Python ETL for Pulso Fiscal: every published datum keeps its official source URL, capture date and SHA-256 hash.",
-        provenance,
+        "Designed the Soroban contract of Quipu in Rust: it verifies zero-knowledge proofs created on each worker’s phone.",
+        proofs,
       ),
     ).toBe("ok");
   });
@@ -342,7 +342,7 @@ describe("validateSelection: summary", () => {
 
   it("accepts the profile summary as a source", () => {
     const text =
-      "I build backends and smart contracts where signatures, privacy and data provenance matter, with a thesis at CLCERT on verifiable electronic voting.";
+      "I’m a software developer focused on backend, applied cryptography and security, drawn to systems that handle money, votes or personal data.";
     const result = validateSelection(
       output({ summary: { text, source_ids: [PROFILE_SUMMARY_ID] } }),
       en,
