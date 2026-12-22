@@ -19,26 +19,26 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.6.0",
+    "@anthropic-ai/sdk": "^1.23.0",
     "@astrojs/cloudflare": "^14.4.6",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource/departure-mono": "^5.2.2",
     "@fontsource/stix-two-text": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
-    "astro": "^7.4.7",
-    "node-html-parser": "^9.0.7",
-    "satori": "^0.63.2"
+    "astro": "^7.5.2",
+    "node-html-parser": "^9.0.22",
+    "satori": "^0.67.1"
   },
   "private": true,
   "description": "Personal portfolio site of Manuel Sepúlveda (mansep.xyz)",
   "license": "MIT",
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "^2.6.6",
+    "@biomejs/biome": "^2.6.11",
     "@emnapi/runtime": "1.11.3",
     "@types/node": "^22",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.0",
-    "wrangler": "^4.158.0"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
   }
 }
