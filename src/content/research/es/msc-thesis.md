@@ -3,7 +3,7 @@ title: "Publicación segura de estadísticas agregadas en votación electrónica
 summary: "Mi tesis diseña un mecanismo criptográfico para publicar estadísticas de una votación electrónica verificable sin comprometer el secreto del voto."
 institution: "CLCERT, Universidad de Chile"
 advisors: ["Alejandro Hevia", "Camilo Gómez"]
-status: "Entregada y en revisión. Defensa prevista entre diciembre de 2026 y febrero de 2027."
+status: "Aprobada; queda la defensa."
 year: "2026"
 kind: "thesis"
 ---

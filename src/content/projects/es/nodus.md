@@ -1,7 +1,7 @@
 ---
 title: Nodus
 summary: Compensación multilateral de deudas entre pymes sobre Stellar, con liquidación atómica y cuentas controladas por passkey.
-outcome: "Primer lugar del University Track en Find Your Way Hackathon. En testnet, un círculo de 20 negocios se liquidó en una sola transacción con 20 firmas de passkey."
+outcome: "Primer lugar del University Track en Find Your Way Hackathon. En testnet, un círculo de 20 negocios se liquidó en una sola transacción."
 order: 1
 year: "2026"
 status: done
@@ -83,7 +83,7 @@ Una liquidación sigue este camino: una parte abre la propuesta y el servidor ex
 
 ## Resultado
 
-**Un círculo de 20 negocios se liquidó en testnet en una sola transacción, con 20 firmas de passkey.** Usó el 33 % del cómputo y el 44 % del tamaño que la red permite por transacción.
+**Un círculo de 20 negocios se liquidó en testnet en una sola transacción.** Usó el 33 % del cómputo y el 44 % del tamaño que la red permite por transacción.
 
 - Un círculo de 3 negocios se compensó sin mover dinero desde la aplicación web, con la comisión pagada por el relayer.
 - Ganó Best University Project, el primer lugar del University Track de Find Your Way Hackathon.

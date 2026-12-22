@@ -1,7 +1,7 @@
 ---
 title: Nodus
 summary: Multilateral debt netting for SMEs on Stellar, with atomic settlement and passkey-controlled accounts.
-outcome: "1st place, University Track, at Find Your Way Hackathon. On testnet, a cycle of 20 businesses settled in a single transaction with 20 passkey signatures."
+outcome: "1st place, University Track, at Find Your Way Hackathon. On testnet, a cycle of 20 businesses settled in a single transaction."
 order: 1
 year: "2026"
 status: done
@@ -76,7 +76,7 @@ It is a Bun monorepo. The contract (`contracts/nodus`) is the source of truth an
 
 ## Result
 
-**A cycle of 20 businesses settled on testnet in a single transaction, with 20 passkey signatures.** It used 33% of the compute and 44% of the size the network allows per transaction.
+**A cycle of 20 businesses settled on testnet in a single transaction.** It used 33% of the compute and 44% of the size the network allows per transaction.
 
 - A circle of 3 was settled without moving money from the web app, with the fee paid by the relayer.
 - It won Best University Project (1st place, University Track) at Find Your Way Hackathon.

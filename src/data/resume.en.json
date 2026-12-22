@@ -29,7 +29,7 @@
       "url": "https://clcert.cl",
       "location": "Santiago, Chile",
       "startDate": "2025-03",
-      "summary": "M.Sc. in Computer Science thesis on the secure publication of aggregate statistics in verifiable electronic voting. Advisors: Alejandro Hevia and Camilo Gómez. Submitted and under review; defense expected between December 2026 and February 2027.",
+      "summary": "M.Sc. in Computer Science thesis on the secure publication of aggregate statistics in verifiable electronic voting. Advisors: Alejandro Hevia and Camilo Gómez. Approved; defense pending.",
       "highlights": [
         {
           "id": "clcert.thesis.01",
@@ -195,7 +195,7 @@
   "projects": [
     {
       "name": "Relevo",
-      "description": "AI agent scheduler on Pi Durable: urgent work gets through without scaling up the machine, while background agents yield their slot at a safe point and resume where they left off. Built at Hack Infra Futuro 2026; finalist in Track 05 (Infrastructure and Dev Tools).",
+      "description": "AI agent scheduler on Pi Durable: urgent work gets through without scaling up the machine, while background agents yield their slot at a safe point and resume where they left off. Built at Hack Infra Futuro 2026; 2nd place in Track 05 (Infrastructure and Dev Tools).",
       "url": "https://www.npmjs.com/package/relevo-ai",
       "startDate": "2026-12",
       "endDate": "2026-12",
@@ -204,7 +204,7 @@
       "highlights": [
         {
           "id": "relevo.hackathon.01",
-          "text": "At Hack Infra Futuro 2026, in 24 hours and in a team of 4, we built Relevo, an AI agent scheduler that serves urgent work without scaling up the machine or killing background agents, which yield their slot at a safe point and resume where they left off. We were finalists in Track 05 (Infrastructure and Dev Tools): top 3 in the track and one of the 15 teams that pitched on the main stage."
+          "text": "At Hack Infra Futuro 2026, in 24 hours and in a team of 4, we built Relevo, an AI agent scheduler that serves urgent work without scaling up the machine or killing background agents, which yield their slot at a safe point and resume where they left off. We took 2nd place in Track 05 (Infrastructure and Dev Tools) and were one of the 15 teams that pitched on the main stage."
         },
         {
           "id": "relevo.scheduler.01",
@@ -223,7 +223,7 @@
       "highlights": [
         {
           "id": "nodus.settlement.01",
-          "text": "Implemented Nodus’s Soroban contracts in Rust, which cancel a cycle of debts between businesses in a single atomic transaction that moves only the net balance; on testnet, settled a cycle of 20 businesses with 20 passkey signatures."
+          "text": "Implemented Nodus’s Soroban contracts in Rust, which cancel a cycle of debts between businesses in an atomic transaction that moves only the net balance; on testnet, settled a cycle of 20 businesses in a single transaction."
         },
         {
           "id": "nodus.accounts.01",

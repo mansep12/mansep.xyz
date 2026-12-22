@@ -3,7 +3,7 @@ title: "Secure publication of aggregate statistics in verifiable electronic voti
 summary: "My thesis designs a cryptographic mechanism to publish statistics of a verifiable electronic vote without compromising ballot secrecy."
 institution: "CLCERT, Universidad de Chile"
 advisors: ["Alejandro Hevia", "Camilo Gómez"]
-status: "Submitted and under review. Defense expected between December 2026 and February 2027."
+status: "Approved; defense pending."
 year: "2026"
 kind: "thesis"
 ---
